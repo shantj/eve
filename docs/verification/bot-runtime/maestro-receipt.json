@@ -1,0 +1,221 @@
+{
+  "id": "g-806801e7-6543-4c05-8f84-b196e88da272",
+  "goal": "验收演练｜为年度贺卡写一个分享函数。输入一个 JSON 对象，只把非空字符串 greeting 放入输出 {greeting}；缺失、空白或其他类型返回 {}。不能携带 privateQuestion 或其他字段。请独立测试。",
+  "criteria": [
+    {
+      "id": "C1",
+      "target": "greeting 为含非空白字符的字符串时，输出恰为 {\"greeting\":原字符串}。例如输入 {\"greeting\":\"  新年快乐！  \",\"privateQuestion\":\"不公开\",\"year\":2027}，输出恰为 {\"greeting\":\"  新年快乐！  \"}，保留首尾空格。"
+    },
+    {
+      "id": "C2",
+      "target": "greeting 缺失、为空串或仅由空白字符组成（含制表符、换行符）时，即使输入含 privateQuestion 或其他字段，输出也恰为 {}。"
+    },
+    {
+      "id": "C3",
+      "target": "greeting 分别为 null、数字、布尔值、数组或对象时，输出均恰为 {}；含非空字符串的数组也不例外。"
+    }
+  ],
+  "history": [
+    {
+      "message": 1,
+      "from": "lead",
+      "to": "engineer-a",
+      "type": "plan",
+      "text": "提交单个同步 JS 函数表达式给 engineer-b 评审；评审通过后，由 qa 独立设计用例并运行，按输出对象全量比对。",
+      "source": null,
+      "at": "2026-11-30T13:17:28.998Z",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "pid": 14781
+    },
+    {
+      "message": 2,
+      "from": "engineer-a",
+      "to": "engineer-b",
+      "type": "propose",
+      "text": "请按 C1–C3 评审，重点确认 trim() 仅用于判空，输出不复制其他字段。通过后请交 qa 独立设计用例、运行并比对完整输出。",
+      "source": "a54b32a451c8d3e2dc89f07bf43e021bdba85a621a773960ade251eaf74bff60",
+      "at": "2026-11-30T13:17:34.289Z",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "pid": 14782
+    },
+    {
+      "message": 3,
+      "from": "engineer-b",
+      "to": "qa",
+      "type": "pass_review",
+      "text": "v1 静态评审通过。C1：trim() 仅用于判空，成功分支只返回原始 greeting，不复制其他字段。C2：缺失、空串及纯空白字符串均返回 {}。C3：null、数字、布尔值、数组和对象均被字符串类型检查排除。请对同一版本按 C1–C3 独立设计用例并运行，比对完整输出，检查空格是否保留及私密字段是否泄露。",
+      "source": "a54b32a451c8d3e2dc89f07bf43e021bdba85a621a773960ade251eaf74bff60",
+      "at": "2026-11-30T13:17:39.858Z",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "pid": 14783
+    },
+    {
+      "message": 4,
+      "from": "qa",
+      "to": "lead",
+      "type": "verify",
+      "text": "提交 v1 的 10 个独立用例，由运行服务逐例比对完整输出对象。任一字段多出、缺失或值不符即失败。",
+      "source": "a54b32a451c8d3e2dc89f07bf43e021bdba85a621a773960ade251eaf74bff60",
+      "at": "2026-11-30T13:17:56.476Z",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "pid": 14784
+    },
+    {
+      "message": 5,
+      "from": "lead",
+      "to": null,
+      "type": "finish",
+      "text": "分享函数 v1 验收通过。候选、评审和实测对应同一版本；独立 QA 在 QuickJS-WASM 上逐例比对完整输出，C1–C3 的 10 个用例全部通过。有效 greeting 原样保留，包括首尾空白；缺失、空串、纯空白或非字符串均返回 {}。输出不含 privateQuestion 或其他字段。",
+      "source": "a54b32a451c8d3e2dc89f07bf43e021bdba85a621a773960ade251eaf74bff60",
+      "at": "2026-11-30T13:18:02.129Z",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "pid": 14781
+    }
+  ],
+  "review": {
+    "by": "engineer-b",
+    "source": "a54b32a451c8d3e2dc89f07bf43e021bdba85a621a773960ade251eaf74bff60",
+    "note": "v1 静态评审通过。C1：trim() 仅用于判空，成功分支只返回原始 greeting，不复制其他字段。C2：缺失、空串及纯空白字符串均返回 {}。C3：null、数字、布尔值、数组和对象均被字符串类型检查排除。请对同一版本按 C1–C3 独立设计用例并运行，比对完整输出，检查空格是否保留及私密字段是否泄露。",
+    "qa": "qa"
+  },
+  "verification": {
+    "source": "a54b32a451c8d3e2dc89f07bf43e021bdba85a621a773960ade251eaf74bff60",
+    "by": "qa",
+    "note": "提交 v1 的 10 个独立用例，由运行服务逐例比对完整输出对象。任一字段多出、缺失或值不符即失败。",
+    "engine": "QuickJS-WASM",
+    "checks": [
+      {
+        "criterion": "C1",
+        "input": {
+          "greeting": "  岁岁平安！\t",
+          "privateQuestion": "仅自己可见",
+          "year": 2027
+        },
+        "expected": {
+          "greeting": "  岁岁平安！\t"
+        },
+        "actual": {
+          "greeting": "  岁岁平安！\t"
+        },
+        "passed": true,
+        "reason": "检查两个前导空格和末尾制表符是否原样保留，且输出没有 privateQuestion 或 year。"
+      },
+      {
+        "criterion": "C1",
+        "input": {
+          "greeting": "0"
+        },
+        "expected": {
+          "greeting": "0"
+        },
+        "actual": {
+          "greeting": "0"
+        },
+        "passed": true,
+        "reason": "字符串「0」含非空白字符，应原样分享；与 C3 的数字 0 对照。"
+      },
+      {
+        "criterion": "C2",
+        "input": {
+          "privateQuestion": "不可分享",
+          "card": {
+            "greeting": "嵌套祝福"
+          }
+        },
+        "expected": {},
+        "actual": {},
+        "passed": true,
+        "reason": "顶层缺少 greeting，不应取嵌套祝福或返回其他字段。"
+      },
+      {
+        "criterion": "C2",
+        "input": {
+          "greeting": "",
+          "year": 2027
+        },
+        "expected": {},
+        "actual": {},
+        "passed": true,
+        "reason": "空串应产生无字段对象，而不是保留值为空串的 greeting。"
+      },
+      {
+        "criterion": "C2",
+        "input": {
+          "greeting": " \t\n　",
+          "privateQuestion": "不可分享"
+        },
+        "expected": {},
+        "actual": {},
+        "passed": true,
+        "reason": "普通空格、制表符、换行符和全角空格混合后仍是纯空白，不应分享。"
+      },
+      {
+        "criterion": "C3",
+        "input": {
+          "greeting": null,
+          "year": 2027
+        },
+        "expected": {},
+        "actual": {},
+        "passed": true,
+        "reason": "null 不应被保留或转成字符串。"
+      },
+      {
+        "criterion": "C3",
+        "input": {
+          "greeting": 0
+        },
+        "expected": {},
+        "actual": {},
+        "passed": true,
+        "reason": "数字 0 不应得到字符串「0」对应的分享结果。"
+      },
+      {
+        "criterion": "C3",
+        "input": {
+          "greeting": true
+        },
+        "expected": {},
+        "actual": {},
+        "passed": true,
+        "reason": "即使布尔值为真，也不是可分享的字符串。"
+      },
+      {
+        "criterion": "C3",
+        "input": {
+          "greeting": [
+            "万事如意"
+          ]
+        },
+        "expected": {},
+        "actual": {},
+        "passed": true,
+        "reason": "单元素数组内有有效祝福，也不应解包或转成字符串。"
+      },
+      {
+        "criterion": "C3",
+        "input": {
+          "greeting": {
+            "greeting": "万事如意",
+            "privateQuestion": "不可分享"
+          }
+        },
+        "expected": {},
+        "actual": {},
+        "passed": true,
+        "reason": "对象值应整体排除，不能透传对象或提取其中的祝福。"
+      }
+    ],
+    "passed": true
+  },
+  "result": {
+    "source": "a54b32a451c8d3e2dc89f07bf43e021bdba85a621a773960ade251eaf74bff60",
+    "summary": "分享函数 v1 验收通过。候选、评审和实测对应同一版本；独立 QA 在 QuickJS-WASM 上逐例比对完整输出，C1–C3 的 10 个用例全部通过。有效 greeting 原样保留，包括首尾空白；缺失、空串、纯空白或非字符串均返回 {}。输出不含 privateQuestion 或其他字段。",
+    "at": "2026-11-30T13:18:02.129Z"
+  }
+}

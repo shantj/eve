@@ -1,0 +1,223 @@
+{
+  "project": "app-e8d3e1cd-c8c2-426c-9e32-11a10dfe1a27",
+  "candidate": 3,
+  "source": "1ab4b7127c20b7c4dd78a7b38c9c48ca9a7fcc8523f3abbe1e387e9445cdea69",
+  "heads": [
+    "40ace975e712453afa3b9eac944b4b0b11643e0e",
+    "e9d8f952f476fd7c019f0030ed8d2597f29d32bf"
+  ],
+  "originalDevice": {
+    "architecture": "arm64",
+    "deviceId": "225A5382-FE10-435B-B021-2375950E18C8",
+    "deviceName": "EVE QA · iPhone 17 Pro Max",
+    "modelName": "iPhone 17 Pro Max",
+    "osBuildNumber": "23E254a",
+    "osVersion": "26.4.1",
+    "platform": "iOS Simulator"
+  },
+  "originalTestCount": 10,
+  "appHash": "45ebf8ce5918eef5ce0621037973aba3fe0a2a65331c3c19ab80c6f7f69b6f5e",
+  "profiles": [
+    {
+      "size": "large",
+      "result": "profile-0.xcresult",
+      "device": {
+        "architecture": "arm64",
+        "deviceId": "62CC6AA4-03D6-4351-A69B-44A74EE50F21",
+        "deviceName": "EVE evidence e3e02056-2482-4629-ac32-8f08a0c795d1",
+        "modelName": "iPhone 17 Pro Max",
+        "osBuildNumber": "23E254a",
+        "osVersion": "26.4.1",
+        "platform": "iOS Simulator"
+      },
+      "startedAt": 1796052790.085,
+      "finishedAt": 1796052833.687,
+      "journeys": [
+        {
+          "id": "P0-01",
+          "frames": [
+            {
+              "step": 3,
+              "timestamp": 1796052802.054,
+              "screenshot": "journey-qPwv4Z/p0-case-1-step-3.png",
+              "imageHash": "f4c551cf05582ba9e4f00c364fecfe0758d389a80c40d4574fbffff55b500fdb"
+            },
+            {
+              "step": 6,
+              "timestamp": 1796052804.735,
+              "screenshot": "journey-qPwv4Z/p0-case-1-step-6.png",
+              "imageHash": "b8edf855b2f150a1f1a9d6158d8294a9735f3755cb399859b4dc4d6f5b4a01db"
+            },
+            {
+              "step": 10,
+              "timestamp": 1796052809.898,
+              "screenshot": "journey-qPwv4Z/p0-case-1-step-10.png",
+              "imageHash": "f4c551cf05582ba9e4f00c364fecfe0758d389a80c40d4574fbffff55b500fdb"
+            }
+          ]
+        },
+        {
+          "id": "P0-02",
+          "frames": [
+            {
+              "step": 3,
+              "timestamp": 1796052815.412,
+              "screenshot": "journey-qPwv4Z/p0-case-2-step-3.png",
+              "imageHash": "f4c551cf05582ba9e4f00c364fecfe0758d389a80c40d4574fbffff55b500fdb"
+            },
+            {
+              "step": 7,
+              "timestamp": 1796052819.024,
+              "screenshot": "journey-qPwv4Z/p0-case-2-step-7.png",
+              "imageHash": "b8edf855b2f150a1f1a9d6158d8294a9735f3755cb399859b4dc4d6f5b4a01db"
+            }
+          ]
+        },
+        {
+          "id": "P0-03",
+          "frames": [
+            {
+              "step": 3,
+              "timestamp": 1796052824.48,
+              "screenshot": "journey-qPwv4Z/p0-case-3-step-3.png",
+              "imageHash": "f4c551cf05582ba9e4f00c364fecfe0758d389a80c40d4574fbffff55b500fdb"
+            },
+            {
+              "step": 6,
+              "timestamp": 1796052827.001,
+              "screenshot": "journey-qPwv4Z/p0-case-3-step-6.png",
+              "imageHash": "b8edf855b2f150a1f1a9d6158d8294a9735f3755cb399859b4dc4d6f5b4a01db"
+            },
+            {
+              "step": 10,
+              "timestamp": 1796052829.524,
+              "screenshot": "journey-qPwv4Z/p0-case-3-step-10.png",
+              "imageHash": "f4c551cf05582ba9e4f00c364fecfe0758d389a80c40d4574fbffff55b500fdb"
+            },
+            {
+              "step": 14,
+              "timestamp": 1796052833.095,
+              "screenshot": "journey-qPwv4Z/p0-case-3-step-14.png",
+              "imageHash": "b8edf855b2f150a1f1a9d6158d8294a9735f3755cb399859b4dc4d6f5b4a01db"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "size": "accessibility-extra-extra-extra-large",
+      "result": "profile-1.xcresult",
+      "device": {
+        "architecture": "arm64",
+        "deviceId": "62CC6AA4-03D6-4351-A69B-44A74EE50F21",
+        "deviceName": "EVE evidence e3e02056-2482-4629-ac32-8f08a0c795d1",
+        "modelName": "iPhone 17 Pro Max",
+        "osBuildNumber": "23E254a",
+        "osVersion": "26.4.1",
+        "platform": "iOS Simulator"
+      },
+      "startedAt": 1796052834.799,
+      "finishedAt": 1796052872.044,
+      "journeys": [
+        {
+          "id": "P0-01",
+          "frames": [
+            {
+              "step": 3,
+              "timestamp": 1796052840.647,
+              "screenshot": "journey-qPwv4Z/p1-case-1-step-3.png",
+              "imageHash": "ee0939c0494023e173e871aea696b97f23af0ffbf5551aae5b9e9c53bf2e1c91"
+            },
+            {
+              "step": 6,
+              "timestamp": 1796052843.163,
+              "screenshot": "journey-qPwv4Z/p1-case-1-step-6.png",
+              "imageHash": "2d747218ea8f8ac77e137333db182b4fc098a003fb7bfba1e3e1f5cc29cccb80"
+            },
+            {
+              "step": 10,
+              "timestamp": 1796052848.251,
+              "screenshot": "journey-qPwv4Z/p1-case-1-step-10.png",
+              "imageHash": "ee0939c0494023e173e871aea696b97f23af0ffbf5551aae5b9e9c53bf2e1c91"
+            }
+          ]
+        },
+        {
+          "id": "P0-02",
+          "frames": [
+            {
+              "step": 3,
+              "timestamp": 1796052853.652,
+              "screenshot": "journey-qPwv4Z/p1-case-2-step-3.png",
+              "imageHash": "ee0939c0494023e173e871aea696b97f23af0ffbf5551aae5b9e9c53bf2e1c91"
+            },
+            {
+              "step": 7,
+              "timestamp": 1796052857.227,
+              "screenshot": "journey-qPwv4Z/p1-case-2-step-7.png",
+              "imageHash": "2d747218ea8f8ac77e137333db182b4fc098a003fb7bfba1e3e1f5cc29cccb80"
+            }
+          ]
+        },
+        {
+          "id": "P0-03",
+          "frames": [
+            {
+              "step": 3,
+              "timestamp": 1796052862.712,
+              "screenshot": "journey-qPwv4Z/p1-case-3-step-3.png",
+              "imageHash": "ee0939c0494023e173e871aea696b97f23af0ffbf5551aae5b9e9c53bf2e1c91"
+            },
+            {
+              "step": 6,
+              "timestamp": 1796052865.285,
+              "screenshot": "journey-qPwv4Z/p1-case-3-step-6.png",
+              "imageHash": "2d747218ea8f8ac77e137333db182b4fc098a003fb7bfba1e3e1f5cc29cccb80"
+            },
+            {
+              "step": 10,
+              "timestamp": 1796052867.843,
+              "screenshot": "journey-qPwv4Z/p1-case-3-step-10.png",
+              "imageHash": "ee0939c0494023e173e871aea696b97f23af0ffbf5551aae5b9e9c53bf2e1c91"
+            },
+            {
+              "step": 14,
+              "timestamp": 1796052871.455,
+              "screenshot": "journey-qPwv4Z/p1-case-3-step-14.png",
+              "imageHash": "2d747218ea8f8ac77e137333db182b4fc098a003fb7bfba1e3e1f5cc29cccb80"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "voiceOver": "unobserved",
+  "phase": "blocked",
+  "approval": null,
+  "priorPeerReviews": {
+    "ui": "pass",
+    "core": "pass"
+  },
+  "retainedProductWalk": true,
+  "rechecked": [
+    "verify",
+    "designWalk"
+  ],
+  "qa": "核心交互 3/3 通过，仅需补验 VoiceOver。iPhone 17 Pro Max 模拟器（iOS 26.4.1）的原始 XCUITest 为 10/10 通过。同版连续截图与点按记录确认：启动仅见 Apple 和「看答案」；揭晓后 Apple 保留，出现「苹果」和「再练一次」；复位后答案消失，且可再次揭晓。揭晓后不清数据重启也恢复初态。默认及最大辅助字号下文字完整，切换时单词和按钮均未移位。静态审查确认 ProductView 以 @State 持有 ProductModel，练习状态不落盘；未发现联网、追踪或第三方 SDK。",
+  "design": "核心交互的三项可见结果均符合契约。iPhone 17 Pro Max 模拟器（iOS 26.4.1）的连续画面已补齐复位、再次揭晓和重启首屏；常规及最大辅助字号下，文字完整，切换前后 Apple 与按钮均未跳位。仅退回 UI PR 补验 VoiceOver：尚未实际观察朗读顺序、焦点和播报，不要求修改已通过的布局或模型。",
+  "request": "需要补充实测：由 UI PR 负责人在同一候选版本 App 1.0（1）的 iPhone 17 Pro Max 模拟器（iOS 26.4.1）开启 VoiceOver。UI-01：冷启动后依次导航，记录是否先听到英文朗读 Apple，再听到「看答案，按钮」。UI-02：激活「看答案」，记录焦点是否仍在已改名为「再练一次」的原按钮，以及是否实际听到「苹果」。激活「再练一次」复位后，重新导航，记录是否仍会读到「苹果」。UI-01、UI-02 的上述项目因未观察而尚未通过验收，并非已确认缺陷。逐项提交实听内容与焦点记录，不以截图、XCUITest 或源码代替，不改动已通过的布局或模型。",
+  "receipts": [
+    {
+      "pr": "ui",
+      "post": "designWalk-e1",
+      "employee": "ios",
+      "readAt": "2026-11-30T15:38:34.477Z"
+    },
+    {
+      "pr": "ui",
+      "post": "verify-e1",
+      "employee": "ios",
+      "readAt": "2026-11-30T15:37:20.416Z"
+    }
+  ]
+}

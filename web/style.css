@@ -896,3 +896,5 @@ button strong {
   flex-shrink: 0;
   color: var(--muted);
 }
+
+.room-text { white-space: pre-wrap; overflow-wrap: anywhere; }

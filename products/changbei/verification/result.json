@@ -1,0 +1,41 @@
+{
+  "project": "2026-11-22-ef3fab47",
+  "identity": {
+    "bundleId": "com.shantj.changbeisanjian",
+    "version": "1.0",
+    "buildNumber": "1",
+    "displayName": "长辈三键"
+  },
+  "sourceHash": "5f9938a3100697fe7484eb443a303830bc2f88d955737d211ab0dc483f45b5c7",
+  "integratedCommit": "08a450409cb477fe712a6bd19649ee4b771d518c",
+  "simulator": "EVE QA · iPhone 17 Pro Max",
+  "checks": [
+    "ENG-01",
+    "ENG-02",
+    "ENG-03",
+    "ENG-04",
+    "REL-01",
+    "REL-02"
+  ],
+  "sameSourceRelease": {
+    "result": "passed",
+    "signed": false,
+    "sdk": "iphoneos",
+    "config": "Release",
+    "sourceSHA256": "5f9938a3100697fe7484eb443a303830bc2f88d955737d211ab0dc483f45b5c7"
+  },
+  "qa": "pass",
+  "cto": "pass",
+  "deviceWeChatActionVerified": false,
+  "signed": false,
+  "submitted": false,
+  "storeListingVerified": false,
+  "purpose": "delivery-trial",
+  "productReview": "held",
+  "userDemand": "unvalidated",
+  "deviceActions": {
+    "video": "unbound: opened WeChat Chats; call flow not reached",
+    "voice": "not tested",
+    "feed": "not tested"
+  }
+}

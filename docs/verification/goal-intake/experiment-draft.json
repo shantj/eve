@@ -1,0 +1,40 @@
+{
+  "goal": "给产品负责人一段不超过 120 个字的圣诞贺卡回流实验初稿：区分打开分享和对方回来使用，说明不采集私人会话。只交这段初稿即可。",
+  "mission": "g-37a53ab8-f6d3-4be8-897f-ccdc01a75ae6",
+  "lead": "lead",
+  "format": "draft",
+  "purpose": "product",
+  "staff": {
+    "mode": "automatic",
+    "assigned": true,
+    "reason": "CEO 只需一段不超过 120 字的初稿，由负责人独立撰写，无需增派作者、评审或 QA。",
+    "assignments": []
+  },
+  "history": [
+    {
+      "message": 1,
+      "from": "lead",
+      "to": "draft",
+      "type": "staff",
+      "at": "2026-11-30T16:31:49.340Z",
+      "model": "gpt-6.2-astra",
+      "pid": 25762
+    },
+    {
+      "message": 2,
+      "from": "lead",
+      "to": null,
+      "type": "draft",
+      "at": "2026-11-30T16:32:06.572Z",
+      "model": "gpt-6.2-astra",
+      "pid": 25762
+    }
+  ],
+  "delivery": {
+    "status": "drafted",
+    "summary": "已提交圣诞贺卡回流实验初稿。",
+    "artifact": "experiment-draft.md",
+    "source": "a1e6d29b00a3ffa9d8bc365f25f2f35f63744ee455d7774b3411c5574207ea99"
+  },
+  "source": "a1e6d29b00a3ffa9d8bc365f25f2f35f63744ee455d7774b3411c5574207ea99"
+}

@@ -1,0 +1,30 @@
+{
+  "mission": "g-5e116f9c-eb9c-438b-85d4-2aa442ca1ed7",
+  "reports": [
+    {
+      "side": "baseline",
+      "result": "Failed",
+      "passed": 1,
+      "failed": 2,
+      "device": "E463358D-28F4-463A-B79F-C775EB868218",
+      "os": "23E254a",
+      "frames": 2,
+      "summaryHash": "f30570c863145904280c729b4ba971d2f180de748ead2d346573b2d60b908e0d"
+    },
+    {
+      "side": "checks",
+      "result": "Passed",
+      "passed": 3,
+      "failed": 0,
+      "device": "1A61B613-AFA1-4576-A5C1-2B7545326770",
+      "os": "23E254a",
+      "frames": 6,
+      "summaryHash": "b85a218bbbe61f7a224e1c569bdf5d8c2646c58795061f2b4a31942b12fe5879"
+    }
+  ],
+  "changes": [
+    " M Journal.swift",
+    "MM notes.txt",
+    "?? scratch.txt"
+  ]
+}

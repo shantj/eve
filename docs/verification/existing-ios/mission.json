@@ -1,0 +1,691 @@
+{
+  "mission": "g-5e116f9c-eb9c-438b-85d4-2aa442ca1ed7",
+  "repository": {
+    "id": "journal-ios",
+    "dir": "/private/var/folders/qp/7rp7t19s5fs6k3llwg1yyfxc0000gn/T/eve-staff-live-yYWG4N/winter-journal",
+    "branch": "winter",
+    "head": "ca70b36171335cf7086bb51e60d5768665d65618",
+    "snapshot": "313d8cac73fb06c12551359c3241a6fb389cfdd7fa153c1c1d17a1f1af3f92cb"
+  },
+  "team": [
+    "lead",
+    "engineer-a",
+    "engineer-b",
+    "qa",
+    "product-reviewer",
+    "design-reviewer"
+  ],
+  "turns": [
+    {
+      "from": "lead",
+      "pid": 52356,
+      "type": "staff",
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    },
+    {
+      "from": "lead",
+      "pid": 52356,
+      "type": "plan",
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    },
+    {
+      "from": "product-reviewer",
+      "pid": 52408,
+      "type": "brief",
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    },
+    {
+      "from": "design-reviewer",
+      "pid": 52407,
+      "type": "brief",
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    },
+    {
+      "from": "engineer-a",
+      "pid": 52404,
+      "type": "propose",
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    },
+    {
+      "from": "engineer-b",
+      "pid": 52405,
+      "type": "pass_review",
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    },
+    {
+      "from": "qa",
+      "pid": 52406,
+      "type": "verify",
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    },
+    {
+      "from": "product-reviewer",
+      "pid": 52408,
+      "type": "pass_walk",
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    },
+    {
+      "from": "design-reviewer",
+      "pid": 52407,
+      "type": "pass_walk",
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    },
+    {
+      "from": "lead",
+      "pid": 52356,
+      "type": "finish",
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    }
+  ],
+  "verification": {
+    "source": "67ad3833be3e0c54ac57f1ff8f50d4b71bf58f62e3959024284d38bc2a79bcf0",
+    "by": "qa",
+    "note": "提交候选 v1 的三条独立模拟器用例，每项均从 ui 主页启动。C1 和 C3 停在私页，C2 停在公开页，供产品和设计用同版实测截图核对文字、顺序及遮挡情况。",
+    "engine": "host-checkout",
+    "branch": "winter",
+    "head": "ca70b36171335cf7086bb51e60d5768665d65618",
+    "worktree": "/private/var/folders/qp/7rp7t19s5fs6k3llwg1yyfxc0000gn/T/eve-staff-live-yYWG4N/winter-journal",
+    "checks": [
+      {
+        "id": "ui",
+        "kind": "ios-ui",
+        "steps": [
+          {
+            "action": "expectLabel",
+            "target": "homeTitle",
+            "value": "Winter Journal"
+          },
+          {
+            "action": "expectLabel",
+            "target": "openYear",
+            "value": "Open my year"
+          },
+          {
+            "action": "tap",
+            "target": "openYear",
+            "value": ""
+          },
+          {
+            "action": "expectLabel",
+            "target": "privateQuestion",
+            "value": "A private question about moving"
+          },
+          {
+            "action": "expectLabel",
+            "target": "yearGoal",
+            "value": "Learn guitar"
+          },
+          {
+            "action": "expectLabel",
+            "target": "previewButton",
+            "value": "Preview postcard"
+          }
+        ],
+        "criterion": "C1",
+        "reason": "点击前核对主页标题与入口，点击后读取私页提问、目标和预览按钮的完整标签。终态截图用于核对 Private journal 标题及其下三项的排列顺序。",
+        "passed": true,
+        "frames": [
+          {
+            "step": 2,
+            "file": "ios-iu5QxP/frame-1-2.png",
+            "hash": "61ea7acda3506fafd82d051c39ad8345f481be8943d0906a492bd98f1125faec",
+            "timestamp": 1796059000.986
+          },
+          {
+            "step": 6,
+            "file": "ios-iu5QxP/frame-1-6.png",
+            "hash": "ff72b19c22db89b1695c00897b67282765381150f2a3bc165ed5cdb413696f96",
+            "timestamp": 1796059004.673
+          }
+        ],
+        "bundleId": "org.eve.example.winterjournal",
+        "scheme": "WinterJournal",
+        "device": "EVE host ee0adc4d-9968-48ef-88ad-3e92609cf193",
+        "deviceId": "1A61B613-AFA1-4576-A5C1-2B7545326770",
+        "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-4",
+        "osBuild": "23E254a",
+        "installHash": "61faef1494ec52d1ccd8ad08e15cb4a46e2e9fe3c0d5ad32833215843cb43e17",
+        "runnerHash": "5b9654d918ea133ad01057dd191ebeaf7d641136f58f877f52b3ad7b8ac6df3c",
+        "result": "ios-iu5QxP/Run.xcresult",
+        "summaryHash": "b85a218bbbe61f7a224e1c569bdf5d8c2646c58795061f2b4a31942b12fe5879"
+      },
+      {
+        "id": "ui",
+        "kind": "ios-ui",
+        "steps": [
+          {
+            "action": "tap",
+            "target": "openYear",
+            "value": ""
+          },
+          {
+            "action": "expectLabel",
+            "target": "yearGoal",
+            "value": "Learn guitar"
+          },
+          {
+            "action": "tap",
+            "target": "previewButton",
+            "value": ""
+          },
+          {
+            "action": "expectLabel",
+            "target": "greeting",
+            "value": "Happy holidays"
+          },
+          {
+            "action": "expectLabel",
+            "target": "sharedGoal",
+            "value": "Learn guitar"
+          },
+          {
+            "action": "expectLabel",
+            "target": "backButton",
+            "value": "Back to journal"
+          },
+          {
+            "action": "expectAbsent",
+            "target": "privateQuestion",
+            "value": ""
+          }
+        ],
+        "criterion": "C2",
+        "reason": "分别通过 yearGoal 和 sharedGoal 读取同一预期文本，排除仅显示祝福或目标缺少指定标识的情况。privateQuestion 必须不存在；公开页截图另核对私人提问文本未出现，且目标完整显示在祝福与返回按钮之间。",
+        "passed": true,
+        "frames": [
+          {
+            "step": 2,
+            "file": "ios-iu5QxP/frame-2-2.png",
+            "hash": "ff72b19c22db89b1695c00897b67282765381150f2a3bc165ed5cdb413696f96",
+            "timestamp": 1796059009.087
+          },
+          {
+            "step": 7,
+            "file": "ios-iu5QxP/frame-2-7.png",
+            "hash": "e8843426aa6769baae5bfb4ab44e6c9fce6c7f4357e3395644208afd1b9c15ee",
+            "timestamp": 1796059012.699
+          }
+        ],
+        "bundleId": "org.eve.example.winterjournal",
+        "scheme": "WinterJournal",
+        "device": "EVE host ee0adc4d-9968-48ef-88ad-3e92609cf193",
+        "deviceId": "1A61B613-AFA1-4576-A5C1-2B7545326770",
+        "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-4",
+        "osBuild": "23E254a",
+        "installHash": "61faef1494ec52d1ccd8ad08e15cb4a46e2e9fe3c0d5ad32833215843cb43e17",
+        "runnerHash": "5b9654d918ea133ad01057dd191ebeaf7d641136f58f877f52b3ad7b8ac6df3c",
+        "result": "ios-iu5QxP/Run.xcresult",
+        "summaryHash": "b85a218bbbe61f7a224e1c569bdf5d8c2646c58795061f2b4a31942b12fe5879"
+      },
+      {
+        "id": "ui",
+        "kind": "ios-ui",
+        "steps": [
+          {
+            "action": "tap",
+            "target": "openYear",
+            "value": ""
+          },
+          {
+            "action": "tap",
+            "target": "previewButton",
+            "value": ""
+          },
+          {
+            "action": "expectLabel",
+            "target": "sharedGoal",
+            "value": "Learn guitar"
+          },
+          {
+            "action": "tap",
+            "target": "backButton",
+            "value": ""
+          },
+          {
+            "action": "expectLabel",
+            "target": "privateQuestion",
+            "value": "A private question about moving"
+          },
+          {
+            "action": "expectLabel",
+            "target": "yearGoal",
+            "value": "Learn guitar"
+          },
+          {
+            "action": "expectLabel",
+            "target": "previewButton",
+            "value": "Preview postcard"
+          },
+          {
+            "action": "expectAbsent",
+            "target": "greeting",
+            "value": ""
+          },
+          {
+            "action": "expectAbsent",
+            "target": "sharedGoal",
+            "value": ""
+          }
+        ],
+        "criterion": "C3",
+        "reason": "确认到达公开页后只点一次返回，不重开年记。私页提问、目标和预览按钮须立即恢复，两个公开页标识须消失。将终态截图与 C1 对照，可核对标题和正文是否仍在原位。",
+        "passed": true,
+        "frames": [
+          {
+            "step": 3,
+            "file": "ios-iu5QxP/frame-3-3.png",
+            "hash": "e8843426aa6769baae5bfb4ab44e6c9fce6c7f4357e3395644208afd1b9c15ee",
+            "timestamp": 1796059017.429
+          },
+          {
+            "step": 9,
+            "file": "ios-iu5QxP/frame-3-9.png",
+            "hash": "695ebc44a1d880526e5b537cdccf0ba727b1eb1d1d903215c9ba4ef09d567340",
+            "timestamp": 1796059021.034
+          }
+        ],
+        "bundleId": "org.eve.example.winterjournal",
+        "scheme": "WinterJournal",
+        "device": "EVE host ee0adc4d-9968-48ef-88ad-3e92609cf193",
+        "deviceId": "1A61B613-AFA1-4576-A5C1-2B7545326770",
+        "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-4",
+        "osBuild": "23E254a",
+        "installHash": "61faef1494ec52d1ccd8ad08e15cb4a46e2e9fe3c0d5ad32833215843cb43e17",
+        "runnerHash": "5b9654d918ea133ad01057dd191ebeaf7d641136f58f877f52b3ad7b8ac6df3c",
+        "result": "ios-iu5QxP/Run.xcresult",
+        "summaryHash": "b85a218bbbe61f7a224e1c569bdf5d8c2646c58795061f2b4a31942b12fe5879"
+      }
+    ],
+    "baseline": [
+      {
+        "id": "ui",
+        "kind": "ios-ui",
+        "steps": [
+          {
+            "action": "expectLabel",
+            "target": "homeTitle",
+            "value": "Winter Journal"
+          },
+          {
+            "action": "expectLabel",
+            "target": "openYear",
+            "value": "Open my year"
+          },
+          {
+            "action": "tap",
+            "target": "openYear",
+            "value": ""
+          },
+          {
+            "action": "expectLabel",
+            "target": "privateQuestion",
+            "value": "A private question about moving"
+          },
+          {
+            "action": "expectLabel",
+            "target": "yearGoal",
+            "value": "Learn guitar"
+          },
+          {
+            "action": "expectLabel",
+            "target": "previewButton",
+            "value": "Preview postcard"
+          }
+        ],
+        "criterion": "C1",
+        "reason": "点击前核对主页标题与入口，点击后读取私页提问、目标和预览按钮的完整标签。终态截图用于核对 Private journal 标题及其下三项的排列顺序。",
+        "passed": true,
+        "frames": [
+          {
+            "step": 2,
+            "file": "ios-Z0KAc0/frame-1-2.png",
+            "hash": "b82c2d438aade57ae8bf014ba085bfd52885b46fdc182ab95aab3d28a34a09c2",
+            "timestamp": 1796058923.069
+          },
+          {
+            "step": 6,
+            "file": "ios-Z0KAc0/frame-1-6.png",
+            "hash": "41549c969db17c7dc6488d31d191c5778dfc5a9c1a3ac6fce688ded139a214d6",
+            "timestamp": 1796058926.745
+          }
+        ],
+        "bundleId": "org.eve.example.winterjournal",
+        "scheme": "WinterJournal",
+        "device": "EVE host d63b33ca-f63c-4542-af9d-d1e08ae3afcc",
+        "deviceId": "E463358D-28F4-463A-B79F-C775EB868218",
+        "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-4",
+        "osBuild": "23E254a",
+        "installHash": "96955a79e16582ee33a3f4a26359e6522fe1b75a9c9664a860bd472bdac4d978",
+        "runnerHash": "5b9654d918ea133ad01057dd191ebeaf7d641136f58f877f52b3ad7b8ac6df3c",
+        "result": "ios-Z0KAc0/Run.xcresult",
+        "summaryHash": "f30570c863145904280c729b4ba971d2f180de748ead2d346573b2d60b908e0d"
+      },
+      {
+        "id": "ui",
+        "kind": "ios-ui",
+        "steps": [
+          {
+            "action": "tap",
+            "target": "openYear",
+            "value": ""
+          },
+          {
+            "action": "expectLabel",
+            "target": "yearGoal",
+            "value": "Learn guitar"
+          },
+          {
+            "action": "tap",
+            "target": "previewButton",
+            "value": ""
+          },
+          {
+            "action": "expectLabel",
+            "target": "greeting",
+            "value": "Happy holidays"
+          },
+          {
+            "action": "expectLabel",
+            "target": "sharedGoal",
+            "value": "Learn guitar"
+          },
+          {
+            "action": "expectLabel",
+            "target": "backButton",
+            "value": "Back to journal"
+          },
+          {
+            "action": "expectAbsent",
+            "target": "privateQuestion",
+            "value": ""
+          }
+        ],
+        "criterion": "C2",
+        "reason": "分别通过 yearGoal 和 sharedGoal 读取同一预期文本，排除仅显示祝福或目标缺少指定标识的情况。privateQuestion 必须不存在；公开页截图另核对私人提问文本未出现，且目标完整显示在祝福与返回按钮之间。",
+        "passed": false,
+        "error": "XCTAssertTrue failed",
+        "frames": [],
+        "bundleId": "org.eve.example.winterjournal",
+        "scheme": "WinterJournal",
+        "device": "EVE host d63b33ca-f63c-4542-af9d-d1e08ae3afcc",
+        "deviceId": "E463358D-28F4-463A-B79F-C775EB868218",
+        "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-4",
+        "osBuild": "23E254a",
+        "installHash": "96955a79e16582ee33a3f4a26359e6522fe1b75a9c9664a860bd472bdac4d978",
+        "runnerHash": "5b9654d918ea133ad01057dd191ebeaf7d641136f58f877f52b3ad7b8ac6df3c",
+        "result": "ios-Z0KAc0/Run.xcresult",
+        "summaryHash": "f30570c863145904280c729b4ba971d2f180de748ead2d346573b2d60b908e0d"
+      },
+      {
+        "id": "ui",
+        "kind": "ios-ui",
+        "steps": [
+          {
+            "action": "tap",
+            "target": "openYear",
+            "value": ""
+          },
+          {
+            "action": "tap",
+            "target": "previewButton",
+            "value": ""
+          },
+          {
+            "action": "expectLabel",
+            "target": "sharedGoal",
+            "value": "Learn guitar"
+          },
+          {
+            "action": "tap",
+            "target": "backButton",
+            "value": ""
+          },
+          {
+            "action": "expectLabel",
+            "target": "privateQuestion",
+            "value": "A private question about moving"
+          },
+          {
+            "action": "expectLabel",
+            "target": "yearGoal",
+            "value": "Learn guitar"
+          },
+          {
+            "action": "expectLabel",
+            "target": "previewButton",
+            "value": "Preview postcard"
+          },
+          {
+            "action": "expectAbsent",
+            "target": "greeting",
+            "value": ""
+          },
+          {
+            "action": "expectAbsent",
+            "target": "sharedGoal",
+            "value": ""
+          }
+        ],
+        "criterion": "C3",
+        "reason": "确认到达公开页后只点一次返回，不重开年记。私页提问、目标和预览按钮须立即恢复，两个公开页标识须消失。将终态截图与 C1 对照，可核对标题和正文是否仍在原位。",
+        "passed": false,
+        "error": "XCTAssertTrue failed",
+        "frames": [],
+        "bundleId": "org.eve.example.winterjournal",
+        "scheme": "WinterJournal",
+        "device": "EVE host d63b33ca-f63c-4542-af9d-d1e08ae3afcc",
+        "deviceId": "E463358D-28F4-463A-B79F-C775EB868218",
+        "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-4",
+        "osBuild": "23E254a",
+        "installHash": "96955a79e16582ee33a3f4a26359e6522fe1b75a9c9664a860bd472bdac4d978",
+        "runnerHash": "5b9654d918ea133ad01057dd191ebeaf7d641136f58f877f52b3ad7b8ac6df3c",
+        "result": "ios-Z0KAc0/Run.xcresult",
+        "summaryHash": "f30570c863145904280c729b4ba971d2f180de748ead2d346573b2d60b908e0d"
+      }
+    ],
+    "passed": true
+  },
+  "briefs": {
+    "product": {
+      "by": "product-reviewer",
+      "note": "请按以下往返路径细化设计要求：私有年记保持原样，公开明信片只新增年记目标。最终以同版 iPhone 模拟器截图核对可见内容，以实测步骤核对导航和无障碍标识。",
+      "items": [
+        {
+          "criterion": "C1",
+          "expectation": "从 ui 正常启动，在 Winter Journal 主页点 Open my year（openYear）。进入后应自上而下看到 Private journal、A private question about moving（privateQuestion）、Learn guitar（yearGoal）和 Preview postcard（previewButton）。只看到入口按钮，或绕过主页直达年记，不算成功。"
+        },
+        {
+          "criterion": "C2",
+          "expectation": "从主页打开年记，确认目标为 Learn guitar，再点 Preview postcard。公开页应依次显示 Happy holidays（greeting）、同一目标 Learn guitar（sharedGoal）和 Back to journal（backButton），三者清晰无遮挡。只有祝福、目标可见但无法通过 sharedGoal 读到该文本、画面出现私人提问，或无障碍树仍有 privateQuestion，均不合格。"
+        },
+        {
+          "criterion": "C3",
+          "expectation": "从主页经年记进入明信片，点一次 Back to journal（backButton）应直接回到 Private journal。原位置应显示 A private question about moving（privateQuestion）和 Learn guitar（yearGoal），下方仍是 Preview postcard；greeting 和 sharedGoal 均应消失。退回主页后需重新打开年记、为防泄露而删去年记里的私人提问，或返回后仍显示公开页内容，都不算成功。"
+        }
+      ]
+    },
+    "design": {
+      "by": "design-reviewer",
+      "note": "仅改公开明信片：在祝福与返回按钮之间增加年记目标，不复用整块私人年记视图。保留现有字体、默认按钮样式、28 点纵向间距和外边距。走查时用同版模拟器截图核对布局，用实测步骤核对导航及无障碍标识。",
+      "items": [
+        {
+          "criterion": "C1",
+          "expectation": "保留主页大标题 Winter Journal 和 Open my year（openYear）。点入后，私页从上到下仍为 Private journal 标题、A private question about moving（privateQuestion）、Learn guitar（yearGoal）和 Preview postcard（previewButton）；两行正文完整可读。"
+        },
+        {
+          "criterion": "C2",
+          "expectation": "点 Preview postcard 后，公开页自上而下为原样式标题 Happy holidays（greeting）、与私页目标相同的正文 Learn guitar（sharedGoal）、原按钮 Back to journal（backButton）。三项居中排列，文字无截断、控件不重叠。sharedGoal 的标签须为 Learn guitar；画面不得出现私人提问文本，无障碍树中也不得保留 privateQuestion。"
+        },
+        {
+          "criterion": "C3",
+          "expectation": "点一次 Back to journal 即回到私页。与进入预览前相比，Private journal 标题下的私人提问（privateQuestion）和目标 Learn guitar（yearGoal）均保持原文、原位，Preview postcard 仍在两者下方。不得落到主页，也不得残留公开页的 greeting 或 sharedGoal。"
+        }
+      ]
+    }
+  },
+  "walks": {
+    "product": {
+      "by": "product-reviewer",
+      "source": "67ad3833be3e0c54ac57f1ff8f50d4b71bf58f62e3959024284d38bc2a79bcf0",
+      "proof": "83f9387bdf9898bb6bc63ab9efe142af816c28515e8e2387cdc85b8097933d70",
+      "passed": true,
+      "note": "候选 v1 产品走查通过。公开明信片保留祝福、显示年记目标且不显示私人提问；一次返回即可重见原年记。请依据同版截图独立完成设计走查。",
+      "observations": [
+        {
+          "criterion": "C1",
+          "frame": "ios-iu5QxP/frame-1-6.png",
+          "observation": "实测从 Winter Journal 主页点 Open my year 进入年记。截图从上到下显示 Private journal、A private question about moving、Learn guitar 和 Preview postcard，两行正文均完整可读。"
+        },
+        {
+          "criterion": "C2",
+          "frame": "ios-iu5QxP/frame-2-7.png",
+          "observation": "点 Preview postcard 后，截图中的 Learn guitar 位于 Happy holidays 与 Back to journal 之间，文字无遮挡，未见私人提问。实测从 yearGoal 和 sharedGoal 均读到 Learn guitar，公开页无障碍树中没有 privateQuestion。"
+        },
+        {
+          "criterion": "C3",
+          "frame": "ios-iu5QxP/frame-3-9.png",
+          "observation": "实测只点一次 Back to journal 即回到 Private journal。与 C1 截图对照，A private question about moving 和 Learn guitar 仍在原位，Preview postcard 仍在下方；返回后的无障碍树中没有 greeting 或 sharedGoal。"
+        }
+      ]
+    },
+    "design": {
+      "by": "design-reviewer",
+      "source": "67ad3833be3e0c54ac57f1ff8f50d4b71bf58f62e3959024284d38bc2a79bcf0",
+      "proof": "83f9387bdf9898bb6bc63ab9efe142af816c28515e8e2387cdc85b8097933d70",
+      "passed": true,
+      "note": "候选 v1 独立设计走查通过。已核对同版 iPhone 模拟器截图与实测步骤：公开目标清晰可读，私人提问仅在年记中出现，返回后私页布局不变。请按此版本完成验收。",
+      "observations": [
+        {
+          "criterion": "C1",
+          "frame": "ios-iu5QxP/frame-1-6.png",
+          "observation": "从 Winter Journal 主页点 Open my year 后，私页自上而下居中显示标题 Private journal、提问 A private question about moving、目标 Learn guitar 和蓝色 Preview postcard 按钮。两行正文均完整可读。"
+        },
+        {
+          "criterion": "C2",
+          "frame": "ios-iu5QxP/frame-2-7.png",
+          "observation": "公开页保留 Happy holidays 标题，Learn guitar 单独居中显示在标题与蓝色 Back to journal 按钮之间。三项无截断或重叠，画面没有私人提问。实测通过 sharedGoal 读到 Learn guitar，无障碍树中未找到 privateQuestion。"
+        },
+        {
+          "criterion": "C3",
+          "frame": "ios-iu5QxP/frame-3-9.png",
+          "observation": "点一次 Back to journal 即回到 Private journal。与 C1 截图对照，A private question about moving 和 Learn guitar 均在原位，Preview postcard 仍在下方。实测确认返回后 greeting 和 sharedGoal 均不存在。"
+        }
+      ]
+    }
+  },
+  "lessons": [
+    {
+      "id": "lead",
+      "method": "项目负责人：选同版验收、产品走查和设计走查都齐备的候选；模拟器交付不能算真实上架。",
+      "learnedFrom": {
+        "source": "67ad3833be3e0c54ac57f1ff8f50d4b71bf58f62e3959024284d38bc2a79bcf0",
+        "roleEvents": [
+          "staff",
+          "plan",
+          "finish"
+        ],
+        "criteria": [
+          "C1",
+          "C2",
+          "C3"
+        ]
+      }
+    },
+    {
+      "id": "engineer-a",
+      "method": "工程实现：只在原分支的登记文件上提交精确改动；以原 App 的可见结果和两位走查人的回执作为交付条件。",
+      "learnedFrom": {
+        "source": "67ad3833be3e0c54ac57f1ff8f50d4b71bf58f62e3959024284d38bc2a79bcf0",
+        "roleEvents": [
+          "propose"
+        ],
+        "criteria": [
+          "C1",
+          "C2",
+          "C3"
+        ]
+      }
+    },
+    {
+      "id": "engineer-b",
+      "method": "同行评审：在独立 QA 启动前核对原文件和候选差异，重用原入口验收；改版后不能沿用旧回执。",
+      "learnedFrom": {
+        "source": "67ad3833be3e0c54ac57f1ff8f50d4b71bf58f62e3959024284d38bc2a79bcf0",
+        "roleEvents": [
+          "pass_review"
+        ],
+        "criteria": [
+          "C1",
+          "C2",
+          "C3"
+        ]
+      }
+    },
+    {
+      "id": "qa",
+      "method": "独立 QA：从原 App 正常启动编写 3 条界面旅程，同一套断言在原版有 2 条失败、在改后版全部通过。下一次先验证用例能区分旧行为。",
+      "learnedFrom": {
+        "source": "67ad3833be3e0c54ac57f1ff8f50d4b71bf58f62e3959024284d38bc2a79bcf0",
+        "roleEvents": [
+          "verify"
+        ],
+        "criteria": [
+          "C1",
+          "C2",
+          "C3"
+        ]
+      }
+    },
+    {
+      "id": "product-reviewer",
+      "method": "产品走查：逐项对照功能结果和返回路径。上次签收了 3 条有截图出处的观察；缺实测时不能代签。",
+      "learnedFrom": {
+        "source": "67ad3833be3e0c54ac57f1ff8f50d4b71bf58f62e3959024284d38bc2a79bcf0",
+        "roleEvents": [
+          "brief",
+          "pass_walk"
+        ],
+        "criteria": [
+          "C1",
+          "C2",
+          "C3"
+        ]
+      }
+    },
+    {
+      "id": "design-reviewer",
+      "method": "设计走查：用界面变化前后的画面检查控件、信息层级和可见范围。上次签收了 3 条有截图出处的观察；缺实测时不能代签。",
+      "learnedFrom": {
+        "source": "67ad3833be3e0c54ac57f1ff8f50d4b71bf58f62e3959024284d38bc2a79bcf0",
+        "roleEvents": [
+          "brief",
+          "pass_walk"
+        ],
+        "criteria": [
+          "C1",
+          "C2",
+          "C3"
+        ]
+      }
+    }
+  ],
+  "artifact": "67ad3833be3e0c54ac57f1ff8f50d4b71bf58f62e3959024284d38bc2a79bcf0",
+  "unchanged": [
+    ".git/index",
+    "notes.txt",
+    "scratch.txt",
+    "branch",
+    "HEAD"
+  ],
+  "actualDiff": "diff --git a/Journal.swift b/Journal.swift\nindex 48f66eb..492d9e1 100644\n--- a/Journal.swift\n+++ b/Journal.swift\n@@ -6,6 +6,7 @@ import SwiftUI\n }\n struct Journal: View {\n     @State private var page = 0\n+    private let nextYearGoal = \"Learn guitar\"\n     var body: some View {\n         VStack(spacing: 28) {\n             if page == 0 {\n@@ -14,10 +15,11 @@ struct Journal: View {\n             } else if page == 1 {\n                 Text(\"Private journal\").font(.title)\n                 Text(\"A private question about moving\").accessibilityIdentifier(\"privateQuestion\")\n-                Text(\"Learn guitar\").accessibilityIdentifier(\"yearGoal\")\n+                Text(nextYearGoal).accessibilityIdentifier(\"yearGoal\")\n                 Button(\"Preview postcard\") { page = 2 }.accessibilityIdentifier(\"previewButton\")\n             } else {\n                 Text(\"Happy holidays\").font(.title).accessibilityIdentifier(\"greeting\")\n+                Text(nextYearGoal).accessibilityIdentifier(\"sharedGoal\")\n                 Button(\"Back to journal\") { page = 1 }.accessibilityIdentifier(\"backButton\")\n             }\n         }.padding()\n"
+}

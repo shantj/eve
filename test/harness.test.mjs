@@ -264,3 +264,75 @@ test("mail only triggers ASC reconciliation: wrong build stays submitted, matchi
   await watcher.check();
   assert.equal(reads, before);
 });
+
+test("store candidate favors dedicated large QA simulator over unrelated booted device; explicit override wins", async () => {
+  const { selectSimulator } = await import("../src/ios.mjs");
+  const elsewhere = { udid: "a", name: "Other iPhone", state: "Booted" },
+    dedicated = {
+      udid: "b",
+      name: "EVE QA · iPhone 17 Pro Max",
+      state: "Shutdown",
+    };
+  assert.equal(selectSimulator([elsewhere, dedicated]), dedicated);
+  assert.equal(selectSimulator([elsewhere, dedicated], "a"), elsewhere);
+  assert.equal(selectSimulator([elsewhere], "missing"), undefined);
+});
+test("external-action verification is required for this source before Apple operations, never satisfied by a simulator pass or an old receipt", async () => {
+  const { confirmDeviceGate, requireDeviceGate } = await import(
+    "../src/device-gate.mjs"
+  );
+  const { ship } = await import("../src/publish.mjs");
+  const s = await create(
+    "external handoff",
+    "model",
+    {},
+    [],
+    "Verify on device",
+  );
+  s.phase = "prepared";
+  s.digest = "version1";
+  await writeRun(s);
+  await assert.rejects(ship(s.id, "upload", "invalid"), /真机/);
+  await assert.rejects(confirmDeviceGate(s.id, "stale", "verified"), /当前/);
+  await confirmDeviceGate(
+    s.id,
+    s.digest,
+    "iPhone, external target reached; fixture",
+  );
+  await requireDeviceGate(s);
+  s.digest = "version2";
+  await assert.rejects(requireDeviceGate(s), /真机/);
+});
+
+test("a supplemental QA review is scoped to the original tested bytes and preserves the old verdict", async () => {
+  const { requestEvidenceReview, evidenceDir } = await import(
+    "../src/company.mjs"
+  );
+  const { save, sha } = await import("../src/files.mjs");
+  const s = await create("verify handoff");
+  s.phase = "blocked";
+  s.pull = { prs: { ui: { head: "UI" }, core: { head: "CORE" } } };
+  s.qa = {
+    verdict: "rework",
+    assessment: "need evidence",
+    heads: ["UI", "CORE"],
+  };
+  s.reviews = {
+    ui: { verdict: "pass", head: "UI" },
+    core: { verdict: "pass", head: "CORE" },
+  };
+  s.evidence = { passed: true, sourceHash: sha("tested") };
+  await writeRun(s);
+  await save(join(evidenceDir(s), "tested-source.zip"), "different");
+  await assert.rejects(
+    requestEvidenceReview(s.id, s.evidence.sourceHash, "probe"),
+    /改变/,
+  );
+  await save(join(evidenceDir(s), "tested-source.zip"), "tested");
+  await requestEvidenceReview(s.id, s.evidence.sourceHash, "probe");
+  const next = await readRun(s.id);
+  assert.equal(next.phase, "review");
+  assert.equal(next.extraQA.priorAssessment.verdict, "rework");
+  assert.equal(next.qa.verdict, "rework");
+  assert.equal(next.attempt, s.attempt);
+});

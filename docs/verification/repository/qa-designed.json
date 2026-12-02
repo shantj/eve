@@ -1,0 +1,298 @@
+{
+  "mission": "g-8cebc767-9f47-49d3-afd8-8b2bb0c24893",
+  "repository": {
+    "id": "winter-post",
+    "dir": "/private/var/folders/qp/7rp7t19s5fs6k3llwg1yyfxc0000gn/T/eve-staff-live-RA9nIF/winter-post",
+    "branch": "winter",
+    "head": "dd9e1832964d177b5e892d6bf8e9118a1ecd2e0c",
+    "snapshot": "38a4c0041535526f5c77f119fe886d09ae0fde43f4457e65a7d65fe9e72a24cb"
+  },
+  "team": [
+    "lead",
+    "engineer-a",
+    "engineer-b",
+    "qa"
+  ],
+  "turns": [
+    {
+      "from": "lead",
+      "pid": 40367,
+      "type": "staff",
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    },
+    {
+      "from": "lead",
+      "pid": 40367,
+      "type": "plan",
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    },
+    {
+      "from": "engineer-a",
+      "pid": 40394,
+      "type": "propose",
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    },
+    {
+      "from": "engineer-b",
+      "pid": 40395,
+      "type": "pass_review",
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    },
+    {
+      "from": "qa",
+      "pid": 40396,
+      "type": "verify",
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    },
+    {
+      "from": "lead",
+      "pid": 40367,
+      "type": "finish",
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    }
+  ],
+  "verification": {
+    "source": "6c38c50f520ef94d521209e61f9ec2504b76cd28a38c9ff43a17e4cd89b60580",
+    "by": "qa",
+    "note": "提交候选 v1 的原 CLI 验收用例。预期值取自原版 catalog.json 和缺卡约定；每项比较完整 JSON 对象，额外字段也判为失败。",
+    "engine": "host-checkout",
+    "branch": "winter",
+    "head": "dd9e1832964d177b5e892d6bf8e9118a1ecd2e0c",
+    "worktree": "/private/var/folders/qp/7rp7t19s5fs6k3llwg1yyfxc0000gn/T/eve-staff-live-RA9nIF/winter-post",
+    "checks": [
+      {
+        "id": "postcard",
+        "passed": true,
+        "actual": {
+          "greeting": "Merry Christmas",
+          "goal": "Learn guitar"
+        },
+        "expected": {
+          "greeting": "Merry Christmas",
+          "goal": "Learn guitar"
+        },
+        "sample": [
+          "share",
+          "normal"
+        ],
+        "criterion": "C1",
+        "reason": "normal 含非空目标、私人提问和计数；完整比对既能发现目标漏传，也能发现 privateQuestion 或 count 外泄。"
+      },
+      {
+        "id": "postcard",
+        "passed": true,
+        "actual": {
+          "greeting": "Happy holidays"
+        },
+        "expected": {
+          "greeting": "Happy holidays"
+        },
+        "sample": [
+          "share",
+          "blank"
+        ],
+        "criterion": "C2",
+        "reason": "blank 含空字符串 goal 和话题 topic；预期只有 greeting，能区分省略 goal 与输出空值，也能检出话题外泄。"
+      },
+      {
+        "id": "postcard",
+        "passed": true,
+        "actual": {
+          "greeting": "Merry Christmas",
+          "goal": "Learn guitar",
+          "privateQuestion": "private fixture",
+          "count": 18
+        },
+        "expected": {
+          "greeting": "Merry Christmas",
+          "goal": "Learn guitar",
+          "privateQuestion": "private fixture",
+          "count": 18
+        },
+        "sample": [
+          "private",
+          "normal"
+        ],
+        "criterion": "C3",
+        "reason": "同一张 normal 卡切换到 private 后，私人提问和数值计数均应按原值保留，可检出误用公开过滤逻辑。"
+      },
+      {
+        "id": "postcard",
+        "passed": true,
+        "actual": {
+          "greeting": "Happy holidays",
+          "goal": "",
+          "topic": "fixture"
+        },
+        "expected": {
+          "greeting": "Happy holidays",
+          "goal": "",
+          "topic": "fixture"
+        },
+        "sample": [
+          "private",
+          "blank"
+        ],
+        "criterion": "C3",
+        "reason": "与 share 的空目标用例对照：private 必须保留空字符串 goal 和原话题，不能删除任一键。"
+      },
+      {
+        "id": "postcard",
+        "passed": true,
+        "actual": {
+          "error": "missing"
+        },
+        "expected": {
+          "error": "missing"
+        },
+        "sample": [
+          "share",
+          "snowdrop"
+        ],
+        "criterion": "C4",
+        "reason": "snowdrop 不在目录中；share 应返回原缺卡错误，而非空明信片。"
+      },
+      {
+        "id": "postcard",
+        "passed": true,
+        "actual": {
+          "error": "missing"
+        },
+        "expected": {
+          "error": "missing"
+        },
+        "sample": [
+          "private",
+          "snowdrop"
+        ],
+        "criterion": "C4",
+        "reason": "对同一缺失键切换到 private，确认缺卡结果不随视图改变。"
+      }
+    ],
+    "baseline": [
+      {
+        "id": "postcard",
+        "passed": false,
+        "actual": {
+          "greeting": "Merry Christmas"
+        },
+        "expected": {
+          "greeting": "Merry Christmas",
+          "goal": "Learn guitar"
+        },
+        "sample": [
+          "share",
+          "normal"
+        ],
+        "criterion": "C1",
+        "reason": "normal 含非空目标、私人提问和计数；完整比对既能发现目标漏传，也能发现 privateQuestion 或 count 外泄。"
+      },
+      {
+        "id": "postcard",
+        "passed": true,
+        "actual": {
+          "greeting": "Happy holidays"
+        },
+        "expected": {
+          "greeting": "Happy holidays"
+        },
+        "sample": [
+          "share",
+          "blank"
+        ],
+        "criterion": "C2",
+        "reason": "blank 含空字符串 goal 和话题 topic；预期只有 greeting，能区分省略 goal 与输出空值，也能检出话题外泄。"
+      },
+      {
+        "id": "postcard",
+        "passed": true,
+        "actual": {
+          "greeting": "Merry Christmas",
+          "goal": "Learn guitar",
+          "privateQuestion": "private fixture",
+          "count": 18
+        },
+        "expected": {
+          "greeting": "Merry Christmas",
+          "goal": "Learn guitar",
+          "privateQuestion": "private fixture",
+          "count": 18
+        },
+        "sample": [
+          "private",
+          "normal"
+        ],
+        "criterion": "C3",
+        "reason": "同一张 normal 卡切换到 private 后，私人提问和数值计数均应按原值保留，可检出误用公开过滤逻辑。"
+      },
+      {
+        "id": "postcard",
+        "passed": true,
+        "actual": {
+          "greeting": "Happy holidays",
+          "goal": "",
+          "topic": "fixture"
+        },
+        "expected": {
+          "greeting": "Happy holidays",
+          "goal": "",
+          "topic": "fixture"
+        },
+        "sample": [
+          "private",
+          "blank"
+        ],
+        "criterion": "C3",
+        "reason": "与 share 的空目标用例对照：private 必须保留空字符串 goal 和原话题，不能删除任一键。"
+      },
+      {
+        "id": "postcard",
+        "passed": true,
+        "actual": {
+          "error": "missing"
+        },
+        "expected": {
+          "error": "missing"
+        },
+        "sample": [
+          "share",
+          "snowdrop"
+        ],
+        "criterion": "C4",
+        "reason": "snowdrop 不在目录中；share 应返回原缺卡错误，而非空明信片。"
+      },
+      {
+        "id": "postcard",
+        "passed": true,
+        "actual": {
+          "error": "missing"
+        },
+        "expected": {
+          "error": "missing"
+        },
+        "sample": [
+          "private",
+          "snowdrop"
+        ],
+        "criterion": "C4",
+        "reason": "对同一缺失键切换到 private，确认缺卡结果不随视图改变。"
+      }
+    ],
+    "passed": true
+  },
+  "artifact": "6c38c50f520ef94d521209e61f9ec2504b76cd28a38c9ff43a17e4cd89b60580",
+  "unchanged": [
+    ".git/index",
+    "notes.txt",
+    "scratch.txt",
+    "branch",
+    "HEAD"
+  ],
+  "actualDiff": "diff --git a/card.cjs b/card.cjs\nindex 3bded14..c735cdb 100644\n--- a/card.cjs\n+++ b/card.cjs\n@@ -1,5 +1,9 @@\n exports.format = (view,card) => {\n   if (!card) return {error:'missing'};\n   if (view === 'private') return card;\n-  return {greeting:card.greeting};\n+  const postcard = {greeting:card.greeting};\n+  if (view === 'share' && typeof card.goal === 'string' && card.goal.length > 0) {\n+    postcard.goal = card.goal;\n+  }\n+  return postcard;\n };\n"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "winter-post",
+  "dir": "/absolute/path/to/winter-post",
+  "branch": "winter",
+  "write": ["card.cjs"],
+  "read": ["post.cjs", "catalog.json"],
+  "checks": [
+    {
+      "id": "postcard",
+      "description": "产品原入口，输出指定视图、指定卡片的 JSON。",
+      "program": "/opt/homebrew/bin/node",
+      "args": ["post.cjs"],
+      "parameters": [
+        { "name": "视图", "values": ["share", "private"] },
+        { "name": "卡片键", "values": "word" }
+      ],
+      "output": "json"
+    }
+  ]
+}

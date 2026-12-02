@@ -1,0 +1,24 @@
+{
+  "id": "journal-ios",
+  "dir": "/absolute/path/to/winter-journal",
+  "branch": "winter",
+  "write": [
+    "Journal.swift"
+  ],
+  "read": [],
+  "checks": [
+    {
+      "id": "ui",
+      "kind": "ios-ui",
+      "testData": "synthetic-offline",
+      "project": "WinterJournal.xcodeproj",
+      "scheme": "WinterJournal",
+      "product": "WinterJournal.app",
+      "bundleId": "org.eve.example.winterjournal",
+      "inputs": [
+        "Journal.swift"
+      ],
+      "description": "从首页打开年记及公开明信片。此工程用离线合成数据，在新的 iPhone 模拟器上验收。"
+    }
+  ]
+}

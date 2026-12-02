@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { unzipSync } from "fflate";
 import { command, extract } from "./ios.mjs";
 import { save, sha } from "./files.mjs";
+import { requireWalks } from "./walkthrough.mjs";
 const env = {
   ...process.env,
   GIT_AUTHOR_NAME: "EVE Integration",
@@ -95,6 +96,7 @@ export function gate(prs, reviews, qa, approval) {
       throw Error("缺少当前两个 PR 的 QA/CTO 批准");
 }
 export async function integrate(s, bytes, approval) {
+  if (s.collaborationVersion) requireWalks(s);
   gate(s.pull.prs, s.reviews, s.qa, approval);
   if (!s.evidence.passed || sha(bytes) !== s.evidence.sourceHash)
     throw Error("集成内容与验收版本不一致");

@@ -23,9 +23,18 @@ const folder = (dir, round, pr) =>
 const noticeFile = (dir, owner, id) =>
   join(dir, "inboxes", owner, id + ".json");
 // One immutable post and one addressed notification per reviewer/PR/head/round.
-export async function postReview(dir, s, kind, result, dispatch) {
+export async function postReview(
+  dir,
+  s,
+  kind,
+  result,
+  dispatch,
+  postKey = kind,
+) {
   const from = jobs[kind].owner;
-  const scoped = kind === "verify" || kind === "approve";
+  const scoped = ["verify", "approve", "designWalk", "productWalk"].includes(
+    kind,
+  );
   const targets = scoped
     ? ["ui", "core"]
     : [kind === "reviewUI" ? "ui" : "core"];
@@ -39,22 +48,29 @@ export async function postReview(dir, s, kind, result, dispatch) {
         : result.findings;
       if (result.findings.length && !findings.length) return;
       const round = s.attempt,
-        id = [round, pr, head, kind].join("-"),
+        id = [round, pr, head, postKey].join("-"),
         thread = folder(dir, round, pr);
-      await record(join(thread, kind + ".json"), {
+      await record(join(thread, postKey + ".json"), {
         id,
         round,
         pr,
         head,
         from,
         to,
+        ...(s.botTeam
+          ? { fromBot: s.botTeam[from] || null, toBot: s.botTeam[to] || null }
+          : {}),
         verdict: result.verdict,
         assessment: result.assessment,
         findings,
         postedAt: now(),
       });
       const posts = (await readdir(thread))
-        .filter((n) => /^(reviewUI|reviewCore|verify|approve)\.json$/.test(n))
+        .filter((n) =>
+          /^(reviewUI|reviewCore|(?:verify|designWalk|productWalk)(?:-e[0-9]+)?|approve)\.json$/.test(
+            n,
+          ),
+        )
         .sort();
       await record(noticeFile(dir, to, id), {
         id,
@@ -63,13 +79,16 @@ export async function postReview(dir, s, kind, result, dispatch) {
         head,
         from,
         to,
-        post: kind,
+        ...(s.botTeam
+          ? { fromBot: s.botTeam[from] || null, toBot: s.botTeam[to] || null }
+          : {}),
+        post: postKey,
         posts,
         sentAt: now(),
       });
       // The author's worker opens its own inbox, follows the pointer, and fetches the canonical PR post.
       const notice = await json(noticeFile(dir, to, id));
-      const ack = join(thread, kind + "-receipt.json");
+      const ack = join(thread, postKey + "-receipt.json");
       if (await optional(ack)) return;
       const comments = await Promise.all(
         (notice.posts || [notice.post + ".json"]).map((name) =>
@@ -82,7 +101,7 @@ export async function postReview(dir, s, kind, result, dispatch) {
       const readKind = pr === "ui" ? "readUI" : "readCore";
       const reply = await dispatch(
         readKind,
-        readKind + "-" + kind + "-v" + round,
+        readKind + "-" + postKey + "-v" + round,
         {
           notification: notice,
           pr: { head, author: to, diff },
@@ -90,10 +109,41 @@ export async function postReview(dir, s, kind, result, dispatch) {
           comment,
         },
       );
-      await save(ack, { employee: to, readAt: now(), action: reply.action });
+      await save(ack, {
+        employee: to,
+        ...(s.botTeam?.[to] ? { botId: s.botTeam[to] } : {}),
+        readAt: now(),
+        action: reply.action,
+      });
     }),
   );
   for (const r of receipts) if (r.status === "rejected") throw r.reason;
+}
+// A named worker resolves the notification against the on-disk PR, independent of the sender's summary.
+export async function readAuthorThread(dir, owner, id) {
+  if (
+    !["ios", "platform"].includes(owner) ||
+    typeof id !== "string" ||
+    !/^[-A-Za-z0-9]+$/.test(id)
+  )
+    throw Error("无效 PR 通知");
+  const n = await json(noticeFile(dir, owner, id));
+  if (
+    n.to !== owner ||
+    n.id !== id ||
+    !Number.isInteger(n.round) ||
+    !["ui", "core"].includes(n.pr) ||
+    !Array.isArray(n.posts) ||
+    n.posts.some((p) => !/^[-A-Za-z0-9]+\.json$/.test(p))
+  )
+    throw Error("PR 通知收件人或引用不符");
+  const comments = await Promise.all(
+    n.posts.map((p) => json(join(folder(dir, n.round, n.pr), p))),
+  );
+  const comment = comments.find((c) => c.id === id);
+  if (!comment || comments.some((c) => c.head !== n.head || c.to !== owner))
+    throw Error("PR 评论版本不符");
+  return { notification: n, comment, comments };
 }
 export async function correspondence(dir) {
   const rows = [];

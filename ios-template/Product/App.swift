@@ -9,5 +9,17 @@ struct EveProduct: App {
         }
         #endif
     }
-    var body: some Scene { WindowGroup { ProductView() } }
+    var body: some Scene {
+        WindowGroup {
+            #if DEBUG && targetEnvironment(simulator)
+            if CommandLine.arguments.contains("-eve-deny-shortcuts") {
+                ProductView().environment(\.openURL, OpenURLAction { url in
+                    url.scheme?.lowercased() == "shortcuts" ? .discarded : .systemAction
+                })
+            } else { ProductView() }
+            #else
+            ProductView()
+            #endif
+        }
+    }
 }

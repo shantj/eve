@@ -1,0 +1,430 @@
+{
+  "goal": "交付一个同步 JS 纯函数统计圣诞贺卡回流。输入是事件数组；记录格式 {kind, visitor}，kind 可为 open、return 或其他。visitor 只认非空字符串，以原字符串为同一人的标识。输出仅 {opens, returns} 两个整数，opens 是打开过的去重人数，returns 只数先打开、再回来的去重人数；先回来后打开不算，除非之后又回来。无效条目忽略，非数组视为空。不能输出访客标识，不要把打开算成回流。",
+  "mission": "g-e6d19cc9-76e7-4ca7-b742-b92cd74f6654",
+  "lead": "lead",
+  "format": "module",
+  "purpose": "product",
+  "staff": {
+    "mode": "automatic",
+    "assigned": true,
+    "reason": "目标只需一个同步 JS 纯函数。工程师 A 实现计数逻辑，工程师 B 独立审查事件顺序和隐私边界，QA 用独立测试验证；三人职责分离。",
+    "assignments": [
+      {
+        "bot": "engineer-a",
+        "duty": "作者：按数组顺序处理事件，以非空原字符串去重；仅在同一访客的 open 之后出现 return 时计入回流。"
+      },
+      {
+        "bot": "engineer-b",
+        "duty": "评审：核对无效输入处理、原字符串标识及计数逻辑，确认输出仅含 opens 和 returns 两个整数，不含访客标识。"
+      },
+      {
+        "bot": "qa",
+        "duty": "QA：独立测试仅打开、先回后开、先回后开再回、重复事件及不同访客交错的情况，并验证无效条目被忽略、非数组输入的两项计数均为零。"
+      }
+    ]
+  },
+  "history": [
+    {
+      "message": 1,
+      "from": "lead",
+      "to": "module",
+      "type": "staff",
+      "at": "2026-11-30T16:24:54.193Z",
+      "model": "gpt-6.2-astra",
+      "pid": 20174
+    },
+    {
+      "message": 2,
+      "from": "lead",
+      "to": "engineer-a",
+      "type": "plan",
+      "at": "2026-11-30T16:25:03.358Z",
+      "model": "gpt-6.2-astra",
+      "pid": 20174
+    },
+    {
+      "message": 3,
+      "from": "engineer-a",
+      "to": "engineer-b",
+      "type": "propose",
+      "at": "2026-11-30T16:25:09.594Z",
+      "model": "gpt-6.2-astra",
+      "pid": 20222
+    },
+    {
+      "message": 4,
+      "from": "engineer-b",
+      "to": "qa",
+      "type": "pass_review",
+      "at": "2026-11-30T16:25:13.765Z",
+      "model": "gpt-6.2-astra",
+      "pid": 20223
+    },
+    {
+      "message": 5,
+      "from": "qa",
+      "to": null,
+      "type": "verify",
+      "at": "2026-11-30T16:25:37.078Z",
+      "model": "gpt-6.2-astra",
+      "pid": 20224
+    },
+    {
+      "message": 6,
+      "from": "lead",
+      "to": null,
+      "type": "finish",
+      "at": "2026-11-30T16:25:42.702Z",
+      "model": "gpt-6.2-astra",
+      "pid": 20174
+    }
+  ],
+  "delivery": {
+    "status": "delivered",
+    "summary": "交付同步 JS 纯函数 v1。已核对评审与验收使用同一版本；C1–C6 共 12 项 QuickJS-WASM 检查全部通过。函数仅返回 opens 和 returns 两个去重人数，不输出访客标识。只有同一访客先 open、后 return 才计入回流；重复打开不算回流，重复回流只计一人。",
+    "artifact": "returning-visitors.js",
+    "source": "3a0e94821fe1db7df38bd7e2ab27cda608d93825c8ca8baee1060b16910b13da"
+  },
+  "source": "3a0e94821fe1db7df38bd7e2ab27cda608d93825c8ca8baee1060b16910b13da",
+  "verification": {
+    "source": "3a0e94821fe1db7df38bd7e2ab27cda608d93825c8ca8baee1060b16910b13da",
+    "by": "qa",
+    "note": "提交候选 v1 的独立验收用例，由运行服务逐项比对。C1 重复使用同一输入；源码中两个 Set 均在调用内创建，没有对输入的写操作。",
+    "engine": "QuickJS-WASM",
+    "checks": [
+      {
+        "criterion": "C1",
+        "input": [
+          {
+            "kind": "open",
+            "visitor": "__proto__"
+          },
+          {
+            "kind": "return",
+            "visitor": "__proto__"
+          }
+        ],
+        "expected": {
+          "opens": 1,
+          "returns": 1
+        },
+        "actual": {
+          "opens": 1,
+          "returns": 1
+        },
+        "passed": true,
+        "reason": "按完整对象比对：特殊名称也是有效访客，输出不得含访客标识或额外字段。"
+      },
+      {
+        "criterion": "C2",
+        "input": [],
+        "expected": {
+          "opens": 0,
+          "returns": 0
+        },
+        "actual": {
+          "opens": 0,
+          "returns": 0
+        },
+        "passed": true,
+        "reason": "空数组不应继承上次调用的计数。"
+      },
+      {
+        "criterion": "C1",
+        "input": [
+          {
+            "kind": "open",
+            "visitor": "__proto__"
+          },
+          {
+            "kind": "return",
+            "visitor": "__proto__"
+          }
+        ],
+        "expected": {
+          "opens": 1,
+          "returns": 1
+        },
+        "actual": {
+          "opens": 1,
+          "returns": 1
+        },
+        "passed": true,
+        "reason": "在空数组用例后重放首个输入，预期结果不变。"
+      },
+      {
+        "criterion": "C2",
+        "input": {
+          "kind": "open",
+          "visitor": "甲"
+        },
+        "expected": {
+          "opens": 0,
+          "returns": 0
+        },
+        "actual": {
+          "opens": 0,
+          "returns": 0
+        },
+        "passed": true,
+        "reason": "单条有效记录不是事件数组，不能自动包装后计数。"
+      },
+      {
+        "criterion": "C2",
+        "input": null,
+        "expected": {
+          "opens": 0,
+          "returns": 0
+        },
+        "actual": {
+          "opens": 0,
+          "returns": 0
+        },
+        "passed": true,
+        "reason": "顶层 null 应返回零计数，不应抛错。"
+      },
+      {
+        "criterion": "C3",
+        "input": [
+          {
+            "kind": "open",
+            "visitor": "甲"
+          },
+          {
+            "kind": "open",
+            "visitor": "乙"
+          },
+          {
+            "kind": "return",
+            "visitor": "甲"
+          }
+        ],
+        "expected": {
+          "opens": 2,
+          "returns": 1
+        },
+        "actual": {
+          "opens": 2,
+          "returns": 1
+        },
+        "passed": true,
+        "reason": "洁净对照：两人打开，只有甲回流。"
+      },
+      {
+        "criterion": "C3",
+        "input": [
+          {
+            "kind": "open",
+            "visitor": "甲"
+          },
+          null,
+          7,
+          "open",
+          [
+            {
+              "kind": "open",
+              "visitor": "丙"
+            }
+          ],
+          {},
+          {
+            "kind": "open"
+          },
+          {
+            "kind": "open",
+            "visitor": ""
+          },
+          {
+            "kind": "open",
+            "visitor": 42
+          },
+          {
+            "kind": "open",
+            "visitor": null
+          },
+          {
+            "kind": "open",
+            "visitor": "乙"
+          },
+          {
+            "visitor": "乙"
+          },
+          {
+            "kind": "click",
+            "visitor": "乙"
+          },
+          {
+            "kind": "return",
+            "visitor": "甲"
+          }
+        ],
+        "expected": {
+          "opens": 2,
+          "returns": 1
+        },
+        "actual": {
+          "opens": 2,
+          "returns": 1
+        },
+        "passed": true,
+        "reason": "与洁净对照相同；不能展开嵌套数组，也不能把乙的缺失或未知 kind 当成回流。"
+      },
+      {
+        "criterion": "C4",
+        "input": [
+          {
+            "kind": "open",
+            "visitor": "A"
+          },
+          {
+            "kind": "open",
+            "visitor": "a"
+          },
+          {
+            "kind": "open",
+            "visitor": " a"
+          },
+          {
+            "kind": "open",
+            "visitor": " "
+          },
+          {
+            "kind": "open",
+            "visitor": "a"
+          }
+        ],
+        "expected": {
+          "opens": 4,
+          "returns": 0
+        },
+        "actual": {
+          "opens": 4,
+          "returns": 0
+        },
+        "passed": true,
+        "reason": "四个原字符串互异，只有第二次打开 a 是重复；重复打开不是回流。"
+      },
+      {
+        "criterion": "C5",
+        "input": [
+          {
+            "kind": "return",
+            "visitor": "甲"
+          },
+          {
+            "kind": "open",
+            "visitor": "甲"
+          }
+        ],
+        "expected": {
+          "opens": 1,
+          "returns": 0
+        },
+        "actual": {
+          "opens": 1,
+          "returns": 0
+        },
+        "passed": true,
+        "reason": "后来的 open 不能追认先前的 return。"
+      },
+      {
+        "criterion": "C5",
+        "input": [
+          {
+            "kind": "return",
+            "visitor": "甲"
+          },
+          {
+            "kind": "open",
+            "visitor": "甲"
+          },
+          {
+            "kind": "return",
+            "visitor": "甲"
+          },
+          {
+            "kind": "return",
+            "visitor": "甲"
+          }
+        ],
+        "expected": {
+          "opens": 1,
+          "returns": 1
+        },
+        "actual": {
+          "opens": 1,
+          "returns": 1
+        },
+        "passed": true,
+        "reason": "追加两次有效 return，回流人数只增加一。"
+      },
+      {
+        "criterion": "C6",
+        "input": [
+          {
+            "kind": "open",
+            "visitor": "甲"
+          },
+          {
+            "kind": "return",
+            "visitor": "乙"
+          },
+          {
+            "kind": "open",
+            "visitor": "乙"
+          },
+          {
+            "kind": "return",
+            "visitor": "甲"
+          }
+        ],
+        "expected": {
+          "opens": 2,
+          "returns": 1
+        },
+        "actual": {
+          "opens": 2,
+          "returns": 1
+        },
+        "passed": true,
+        "reason": "甲打开不赋予乙回流资格；此前只有甲完成先打开再回来。"
+      },
+      {
+        "criterion": "C6",
+        "input": [
+          {
+            "kind": "open",
+            "visitor": "甲"
+          },
+          {
+            "kind": "return",
+            "visitor": "乙"
+          },
+          {
+            "kind": "open",
+            "visitor": "乙"
+          },
+          {
+            "kind": "return",
+            "visitor": "甲"
+          },
+          {
+            "kind": "return",
+            "visitor": "乙"
+          }
+        ],
+        "expected": {
+          "opens": 2,
+          "returns": 2
+        },
+        "actual": {
+          "opens": 2,
+          "returns": 2
+        },
+        "passed": true,
+        "reason": "仅追加乙的 return，此时乙才计入回流，打开人数不变。"
+      }
+    ],
+    "passed": true
+  }
+}

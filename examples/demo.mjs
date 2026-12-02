@@ -3,7 +3,128 @@ export const direction =
   "给独立开发者做一个 iPhone 专注轮次记录器：一键记录、支持撤销、重开保留记录。";
 const step = (action, target = "", value = "") => ({ action, target, value });
 export async function fixture(role, context) {
+  if (role.startsWith("reflect_")) return { lessons: [] };
   switch (role) {
+    case "consultPM":
+      return {
+        recommendation: "保留记录、撤销和重开恢复的用户结果。",
+        requiresCEO: false,
+      };
+    case "consultDesign":
+      return {
+        recommendation: "重开后直接呈现已保存的数字，避免先闪现零。",
+        requiresCEO: false,
+      };
+    case "consultQA":
+      return {
+        recommendation: "从非零状态重开并核对原值。",
+        requiresCEO: false,
+      };
+    case "planWalk":
+      return {
+        scenarios: [
+          {
+            id: "record",
+            requirement: "连续记录两次时显示两轮",
+            steps: [
+              step("tap", "add"),
+              step("tap", "add"),
+              step("expectLabel", "count", "2"),
+            ],
+          },
+          {
+            id: "undo",
+            requirement: "记录两次后撤销一次应保留一轮",
+            steps: [
+              step("tap", "add"),
+              step("tap", "add"),
+              step("tap", "undo"),
+              step("expectLabel", "count", "1"),
+            ],
+          },
+          {
+            id: "persist",
+            requirement: "撤销后重开仍保留一轮",
+            steps: [
+              step("tap", "add"),
+              step("tap", "add"),
+              step("tap", "undo"),
+              step("relaunch"),
+              step("expectLabel", "count", "1"),
+            ],
+          },
+        ],
+      };
+    case "designWalk":
+    case "productWalk": {
+      const targets =
+        role === "designWalk" ? context.packet.cases : context.localGoals;
+      return {
+        verdict: "pass",
+        assessment: "演示：固定走查回答，不是实时模型评审。",
+        findings: [],
+        observations: targets.map((t) => ({
+          id: t.id,
+          result: "seen",
+          actual: "固定演示结论：" + (t.requirement || t.target),
+        })),
+      };
+    }
+    case "fitDemand":
+      return {
+        verdict: "unknown",
+        baseline: "手工记录轮数",
+        benefit: "可少一步输入",
+        experiment: "观察一次真实记录",
+        stopIf: "没有省步骤或有人记错",
+        quote: "",
+      };
+    case "fitCoverage":
+      return {
+        checks: (await fixture("fitPlan")).goals.map((g, i) => ({
+          id: g.id,
+          verdict: "local_test",
+          criteriaIds: ["F" + (i + 1)],
+          reason: g.target,
+        })),
+      };
+    case "fitPlan":
+      return {
+        goals: [
+          {
+            id: "record",
+            target: "记一轮后数量增加",
+            proxy: "只显示记录按钮",
+            value: "点一次即可记录",
+            dependency: "local",
+          },
+          {
+            id: "undo",
+            target: "撤销后轮数恢复",
+            proxy: "只显示撤销提示",
+            value: "立即纠错",
+            dependency: "local",
+          },
+          {
+            id: "persist",
+            target: "重开后保留轮数",
+            proxy: "只在本次会话显示",
+            value: "下次继续",
+            dependency: "local",
+          },
+        ],
+      };
+    case "fitQA":
+    case "fitTech":
+      return {
+        missing: [],
+        checks: (await fixture("fitPlan")).goals.map((g) => ({
+          id: g.id,
+          verdict: "local",
+          reason: "由本机状态变化直接观察：" + g.target,
+          quote: "",
+        })),
+      };
     case "readUI":
     case "readCore":
       return {

@@ -6,6 +6,7 @@ import { runDir, locked, sha, json, save } from "./files.mjs";
 import { readRun, writeRun, reviewedSource, evidenceDir } from "./company.mjs";
 import { command, extract } from "./ios.mjs";
 import { account } from "./release-account.mjs";
+import { requireDeviceGate } from "./device-gate.mjs";
 const repo = fileURLToPath(new URL("../", import.meta.url));
 async function credentials() {
   const { keyId: key, issuer, keyFile: file } = await account();
@@ -255,8 +256,10 @@ export async function sync(id) {
       ].includes(status)
     )
       s.phase = "submitted";
-    if (["READY_FOR_SALE", "READY_FOR_DISTRIBUTION"].includes(status))
+    if (["READY_FOR_SALE", "READY_FOR_DISTRIBUTION"].includes(status)) {
       s.phase = "listed";
+      s.firstListedAt ??= new Date().toISOString();
+    }
     if (
       b?.attributes.processingState === "INVALID" ||
       [
@@ -286,6 +289,8 @@ export async function sync(id) {
 export async function ship(id, action, approve) {
   return locked(runDir(id), async () => {
     const s = await readRun(id);
+    if (s.purpose === "trial" || s.driver === "demo")
+      throw Error("演练项目不能上传或送审");
     const upload = action === "upload";
     if (
       !["upload", "submit"].includes(action) ||
@@ -296,6 +301,7 @@ export async function ship(id, action, approve) {
           action +
           "；若外部调用已开始，请先 sync 核对 Apple 状态",
       );
+    await requireDeviceGate(s);
     const m = await vetted(s, approve),
       key = await credentials();
     if (!upload) await command("bundle", ["check"], { cwd: repo });

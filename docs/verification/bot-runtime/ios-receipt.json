@@ -1,0 +1,203 @@
+{
+  "id": "2026-11-30-a2f49680",
+  "driver": "demo",
+  "device": "EVE QA · iPhone 17 Pro Max",
+  "phase": "ready",
+  "checks": [
+    {
+      "id": "F1",
+      "passed": true
+    },
+    {
+      "id": "F2",
+      "passed": true
+    },
+    {
+      "id": "F3",
+      "passed": true
+    },
+    {
+      "id": "record",
+      "passed": true
+    },
+    {
+      "id": "undo",
+      "passed": true
+    },
+    {
+      "id": "persist",
+      "passed": true
+    }
+  ],
+  "sourceHash": "d1bb4fd6030c50e81b1c35baa60846e4eee88eb93dae8688fe15b68276c7161e",
+  "botTeam": {
+    "ops": "lead",
+    "ios": "engineer-a",
+    "platform": "engineer-b",
+    "qa": "qa"
+  },
+  "deliveries": [
+    {
+      "employee": "platform",
+      "job": "readCore",
+      "botId": "engineer-b",
+      "model": "fixed-fixture",
+      "workerPid": 8215
+    },
+    {
+      "employee": "platform",
+      "job": "core",
+      "botId": "engineer-b",
+      "model": "fixed-fixture",
+      "workerPid": 8215
+    },
+    {
+      "employee": "platform",
+      "job": "readCore",
+      "botId": "engineer-b",
+      "model": "fixed-fixture",
+      "workerPid": 8215
+    },
+    {
+      "employee": "platform",
+      "job": "readCore",
+      "botId": "engineer-b",
+      "model": "fixed-fixture",
+      "workerPid": 8215
+    },
+    {
+      "employee": "platform",
+      "job": "readCore",
+      "botId": "engineer-b",
+      "model": "fixed-fixture",
+      "workerPid": 8215
+    },
+    {
+      "employee": "platform",
+      "job": "readCore",
+      "botId": "engineer-b",
+      "model": "fixed-fixture",
+      "workerPid": 8215
+    },
+    {
+      "employee": "platform",
+      "job": "core",
+      "botId": "engineer-b",
+      "model": "fixed-fixture",
+      "workerPid": 8215
+    },
+    {
+      "employee": "platform",
+      "job": "reviewUI",
+      "botId": "engineer-b",
+      "model": "fixed-fixture",
+      "workerPid": 8215
+    },
+    {
+      "employee": "platform",
+      "job": "adviseUI",
+      "botId": "engineer-b",
+      "model": "fixed-fixture",
+      "workerPid": 8215
+    },
+    {
+      "employee": "qa",
+      "job": "verify",
+      "botId": "qa",
+      "model": "fixed-fixture",
+      "workerPid": 8214
+    },
+    {
+      "employee": "qa",
+      "job": "fitQA",
+      "botId": "qa",
+      "model": "fixed-fixture",
+      "workerPid": 8214
+    },
+    {
+      "employee": "qa",
+      "job": "acceptance",
+      "botId": "qa",
+      "model": "fixed-fixture",
+      "workerPid": 8214
+    },
+    {
+      "employee": "qa",
+      "job": "acceptance",
+      "botId": "qa",
+      "model": "fixed-fixture",
+      "workerPid": 8214
+    },
+    {
+      "employee": "qa",
+      "job": "consultQA",
+      "botId": "qa",
+      "model": "fixed-fixture",
+      "workerPid": 8214
+    },
+    {
+      "employee": "ios",
+      "job": "readUI",
+      "botId": "engineer-a",
+      "model": "fixed-fixture",
+      "workerPid": 8216
+    },
+    {
+      "employee": "ios",
+      "job": "readUI",
+      "botId": "engineer-a",
+      "model": "fixed-fixture",
+      "workerPid": 8216
+    },
+    {
+      "employee": "ios",
+      "job": "ui",
+      "botId": "engineer-a",
+      "model": "fixed-fixture",
+      "workerPid": 8216
+    },
+    {
+      "employee": "ios",
+      "job": "readUI",
+      "botId": "engineer-a",
+      "model": "fixed-fixture",
+      "workerPid": 8216
+    },
+    {
+      "employee": "ios",
+      "job": "readUI",
+      "botId": "engineer-a",
+      "model": "fixed-fixture",
+      "workerPid": 8216
+    },
+    {
+      "employee": "ios",
+      "job": "ui",
+      "botId": "engineer-a",
+      "model": "fixed-fixture",
+      "workerPid": 8216
+    },
+    {
+      "employee": "ios",
+      "job": "readUI",
+      "botId": "engineer-a",
+      "model": "fixed-fixture",
+      "workerPid": 8216
+    },
+    {
+      "employee": "ios",
+      "job": "reviewCore",
+      "botId": "engineer-a",
+      "model": "fixed-fixture",
+      "workerPid": 8216
+    },
+    {
+      "employee": "ops",
+      "job": "charter",
+      "botId": "lead",
+      "model": "fixed-fixture",
+      "workerPid": 8212
+    }
+  ],
+  "signedOffByCTO": "pass"
+}

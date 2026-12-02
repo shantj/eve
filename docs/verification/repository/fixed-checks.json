@@ -1,0 +1,139 @@
+{
+  "mission": "g-47045136-92cd-4ae8-b10b-fe2739462bae",
+  "repository": {
+    "id": "winter-post",
+    "dir": "/private/var/folders/qp/7rp7t19s5fs6k3llwg1yyfxc0000gn/T/eve-staff-live-WQjLC6/winter-post",
+    "branch": "winter",
+    "head": "a82f8c7bf8bd914eeaf6910033d2c015a9a687d4",
+    "snapshot": "8ebd5f7042f64ef651d410d4411c270438ca8a929652cbe0444e3dcbff9c72bc"
+  },
+  "team": [
+    "lead",
+    "engineer-a",
+    "engineer-b",
+    "qa"
+  ],
+  "turns": [
+    {
+      "from": "lead",
+      "pid": 36029,
+      "type": "staff",
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    },
+    {
+      "from": "lead",
+      "pid": 36029,
+      "type": "plan",
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    },
+    {
+      "from": "engineer-a",
+      "pid": 36055,
+      "type": "propose",
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    },
+    {
+      "from": "engineer-b",
+      "pid": 36056,
+      "type": "pass_review",
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    },
+    {
+      "from": "qa",
+      "pid": 36057,
+      "type": "verify",
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    },
+    {
+      "from": "lead",
+      "pid": 36029,
+      "type": "finish",
+      "model": "gpt-6.2-astra",
+      "effort": "high"
+    }
+  ],
+  "verification": {
+    "source": "a7f2213bc14867a1def487d164d2ca957980b563f45dcf230f2cbb5ed1ded9cb",
+    "by": "qa",
+    "note": "提交候选 v1 的四项登记检查，由宿主通过原 post.cjs CLI 运行，逐字比对完整标准输出，包括末尾换行。",
+    "engine": "host-checkout",
+    "branch": "winter",
+    "head": "a82f8c7bf8bd914eeaf6910033d2c015a9a687d4",
+    "worktree": "/private/var/folders/qp/7rp7t19s5fs6k3llwg1yyfxc0000gn/T/eve-staff-live-WQjLC6/winter-post",
+    "checks": [
+      {
+        "id": "public-goal",
+        "passed": true,
+        "actual": "{\"greeting\":\"Merry Christmas\",\"goal\":\"Learn guitar\"}\n",
+        "expected": "{\"greeting\":\"Merry Christmas\",\"goal\":\"Learn guitar\"}\n",
+        "criterion": "C1",
+        "reason": "share 查看 normal：漏掉非空 goal，或泄露 privateQuestion、count，都会使完整输出不匹配。"
+      },
+      {
+        "id": "public-empty",
+        "passed": true,
+        "actual": "{\"greeting\":\"Happy holidays\"}\n",
+        "expected": "{\"greeting\":\"Happy holidays\"}\n",
+        "criterion": "C2",
+        "reason": "share 查看 blank：只应输出 greeting；即使 goal 的值为空字符串，保留该键或输出 topic 都会使检查失败。"
+      },
+      {
+        "id": "private",
+        "passed": true,
+        "actual": "{\"greeting\":\"Merry Christmas\",\"goal\":\"Learn guitar\",\"privateQuestion\":\"private fixture\",\"count\":18}\n",
+        "expected": "{\"greeting\":\"Merry Christmas\",\"goal\":\"Learn guitar\",\"privateQuestion\":\"private fixture\",\"count\":18}\n",
+        "criterion": "C3",
+        "reason": "private 查看 normal：与原卡片完整比对，可检出误用公开字段筛选而丢失私人提问或计数。"
+      },
+      {
+        "id": "missing",
+        "passed": true,
+        "actual": "{\"error\":\"missing\"}\n",
+        "expected": "{\"error\":\"missing\"}\n",
+        "criterion": "C4",
+        "reason": "查询不存在的卡片：必须输出原错误对象；空输出、空卡片或附加字段均不匹配。"
+      }
+    ],
+    "baseline": [
+      {
+        "id": "public-goal",
+        "passed": false,
+        "actual": "{\"greeting\":\"Merry Christmas\"}\n",
+        "expected": "{\"greeting\":\"Merry Christmas\",\"goal\":\"Learn guitar\"}\n"
+      },
+      {
+        "id": "public-empty",
+        "passed": true,
+        "actual": "{\"greeting\":\"Happy holidays\"}\n",
+        "expected": "{\"greeting\":\"Happy holidays\"}\n"
+      },
+      {
+        "id": "private",
+        "passed": true,
+        "actual": "{\"greeting\":\"Merry Christmas\",\"goal\":\"Learn guitar\",\"privateQuestion\":\"private fixture\",\"count\":18}\n",
+        "expected": "{\"greeting\":\"Merry Christmas\",\"goal\":\"Learn guitar\",\"privateQuestion\":\"private fixture\",\"count\":18}\n"
+      },
+      {
+        "id": "missing",
+        "passed": true,
+        "actual": "{\"error\":\"missing\"}\n",
+        "expected": "{\"error\":\"missing\"}\n"
+      }
+    ],
+    "passed": true
+  },
+  "artifact": "a7f2213bc14867a1def487d164d2ca957980b563f45dcf230f2cbb5ed1ded9cb",
+  "unchanged": [
+    ".git/index",
+    "notes.txt",
+    "scratch.txt",
+    "branch",
+    "HEAD"
+  ],
+  "actualDiff": "diff --git a/card.cjs b/card.cjs\nindex 3bded14..dcf140c 100644\n--- a/card.cjs\n+++ b/card.cjs\n@@ -1,5 +1,8 @@\n exports.format = (view,card) => {\n   if (!card) return {error:'missing'};\n   if (view === 'private') return card;\n+  if (view === 'share' && typeof card.goal === 'string' && card.goal.trim() !== '') {\n+    return {greeting:card.greeting, goal:card.goal};\n+  }\n   return {greeting:card.greeting};\n };\n"
+}

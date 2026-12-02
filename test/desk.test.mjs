@@ -38,6 +38,37 @@ async function start(opts) {
   };
 }
 const close = (app) => new Promise((r) => app.close(r));
+test("a retrospective shows the original screenshot without granting candidate signoff", async () => {
+  const srv = await start();
+  const { save, runDir, sha } = await import("../src/files.mjs");
+  try {
+    const { id } = await (await srv.call("projects", { demo: true })).json();
+    const candidate = join(runDir(id), "evidence", "v1");
+    const bytes = Buffer.from("archived screenshot fixture");
+    await save(join(candidate, "case-1.png"), bytes);
+    await save(join(candidate, "retrospective.json"), {
+      type: "retrospective",
+      round: 1,
+      cases: [{ screenshot: "case-1.png", imageHash: sha(bytes) }],
+    });
+    const path = "projects/" + id;
+    const project = await (await srv.call(path)).json();
+    assert.equal(project.retrospectives.length, 1);
+    assert.deepEqual(project.walkthroughs, []);
+    assert.equal(project.hasReport, false);
+    assert.equal((await srv.call(path + "/walk-shots/1/0")).status, 404);
+    assert.deepEqual(
+      Buffer.from(
+        await (await srv.call(path + "/retro-shots/1/0")).arrayBuffer(),
+      ),
+      bytes,
+    );
+    await save(join(candidate, "case-1.png"), "another file");
+    assert.equal((await srv.call(path + "/retro-shots/1/0")).status, 409);
+  } finally {
+    await close(srv.app);
+  }
+});
 test("standalone work persists after disconnect, cannot dispatch twice, and ordinary restart restores the board", async () => {
   let finish, entered;
   const pending = new Promise((r) => (finish = r)),
@@ -178,6 +209,7 @@ test("PRD-only project keeps original downloads and passes extracted text to emp
   });
   const form = new FormData();
   form.append("attachments", new Blob([doc]), "需求说明.docx");
+  form.append("purpose", "trial");
   form.append("attachments", new Blob(["# 验收\n可撤销记录"]), "补充.md");
   let srv = await start();
   try {
@@ -207,7 +239,9 @@ test("PRD-only project keeps original downloads and passes extracted text to emp
       Buffer.from(await download.arrayBuffer()),
       Buffer.from(doc),
     );
-    const other = await create("另一项目");
+    const other = await create("另一项目", "model", {}, [], "", {
+      purpose: "trial",
+    });
     assert.equal((await srv.call("projects/" + other.id + path)).status, 404);
     const received = [];
     const agent = async ({ kind, inputs }) => {
@@ -299,4 +333,75 @@ test("PDF attachments supply selectable text and reject documents without text",
   ]);
   assert.equal(file.text, "Offline acceptance milestone");
   await assert.rejects(prepareAttachments([pdf("")]), /OCR/);
+});
+
+test("desk serves the requested journey revision and routes a human observation back to the same candidate", async () => {
+  const srv = await start({ execute: async () => {} }),
+    { writeRun, readRun } = await import("../src/company.mjs"),
+    { runDir, save, sha } = await import("../src/files.mjs");
+  try {
+    const { id } = await (await srv.call("projects", { demo: true })).json(),
+      p = "projects/" + id,
+      s = await readRun(id),
+      dir = join(runDir(id), "evidence", "v1");
+    const heads = ["ui-head", "core-head"],
+      source = sha("source"),
+      frames = ["first", "second"];
+    s.phase = "blocked";
+    s.pull = { prs: { ui: { head: heads[0] }, core: { head: heads[1] } } };
+    s.reviews = {
+      ui: { head: heads[0], verdict: "pass" },
+      core: { head: heads[1], verdict: "pass" },
+    };
+    s.qa = { verdict: "rework", heads };
+    s.evidence = { sourceHash: source, passed: true, checks: [] };
+    s.observationRequest = { source, detail: "请记录实际听到的朗读" };
+    await save(join(dir, "tested-source.zip"), "source");
+    s.walks = await Promise.all(
+      frames.map(async (data, i) => {
+        const screenshot = "frame-1-" + (i + 1) + ".png";
+        await save(join(dir, screenshot), data);
+        return {
+          round: 1,
+          source,
+          heads,
+          revision: i,
+          design: { verdict: "rework" },
+          product: { verdict: "pass" },
+          cases: [{ id: "p", frames: [{ screenshot, imageHash: sha(data) }] }],
+        };
+      }),
+    );
+    s.extraQA = { revision: 1, sourceHash: source };
+    await writeRun(s);
+    for (const [i, data] of frames.entries())
+      assert.equal(
+        await (await srv.call(p + "/walk-frames/1/" + i + "/0")).text(),
+        data,
+      );
+    assert.equal((await srv.call(p + "/walk-frames/1/9/0")).status, 404);
+    await save(join(dir, "frame-1-2.png"), "wrong");
+    assert.equal((await srv.call(p + "/walk-frames/1/1/0")).status, 409);
+    assert.equal(
+      (await srv.call(p + "/observation", { source: "stale", report: "报告" }))
+        .status,
+      409,
+    );
+    assert.equal(
+      (
+        await srv.call(p + "/observation", {
+          source,
+          report: "在测试设备上逐项实听记录（测试替身）",
+        })
+      ).status,
+      202,
+    );
+    const next = await readRun(id);
+    assert.equal(next.phase, "review");
+    assert.deepEqual(next.extraQA.targets, ["verify", "designWalk"]);
+    assert.equal(next.extraQA.revision, 2);
+    assert.equal(next.attempt, 1);
+  } finally {
+    await close(srv.app);
+  }
 });

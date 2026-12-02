@@ -10,14 +10,19 @@
     "start": "node bin/eve.mjs",
     "demo": "node bin/eve.mjs demo",
     "test": "node --test test/*.test.mjs",
+    "bot": "node bin/bot.mjs",
     "desk": "node bin/desk.mjs"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@resvg/resvg-js": "2.6.2",
     "ajv": "8.17.1",
     "fflate": "0.8.2",
     "imapflow": "1.7.8",
     "pngjs": "7.0.0",
-    "saxes": "6.0.0"
+    "quickjs-emscripten": "0.32.0",
+    "saxes": "6.0.0",
+    "smol-toml": "1.9.1",
+    "yaml": "2.9.1"
   }
 }

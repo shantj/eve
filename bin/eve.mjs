@@ -1,14 +1,26 @@
 #!/usr/bin/env node
 import { parseArgs } from "node:util";
-import { readdir } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { root, runDir, json } from "../src/files.mjs";
-import { create, run, readRun, memo } from "../src/company.mjs";
+import {
+  create,
+  run,
+  readRun,
+  memo,
+  requestEvidenceReview,
+  learn,
+} from "../src/company.mjs";
 import { archive, prepare, ship, sync } from "../src/publish.mjs";
+import { outcome } from "../src/outcome.mjs";
 import { roster } from "../src/roles.mjs";
 import { direction } from "../examples/demo.mjs";
+import { syncLibrary } from "../src/library.mjs";
+import { probeAll } from "../src/staff-mcp.mjs";
+import { trainTeam, train } from "../src/academy.mjs";
+import { loadSettings } from "../src/desk-settings.mjs";
 const help =
-  'EVE 数字公司\n  team | board | memo "CEO 决定"\n  new "方向" [--bundle-id <id> --version 1.0 --build 1]\n  run <id> | work <id> | status <id> | demo\n  sign <id> --team <Apple Team ID>\n  prepare <id> --profile <商店资料.json>\n  upload <id> --approve <发布摘要> | submit <id> --approve <发布摘要> | sync <id>';
+  'EVE 数字公司\n  sync-library | study [岗位 [课程ID]]\n  team | board | memo "CEO 决定"\n  new "方向" [--purpose product|trial --market-evidence 用户观察.txt --evidence 技术实测.txt] [--bundle-id <id> --version 1.0 --build 1]\n  goal "方向" [与 new 相同的选项] | outcome <id>\n  run <id> | work <id> | status <id> | learn <id> | demo\n  supplement <id> --source <受测源码摘要> --report <实测报告路径>\n  sign <id> --team <Apple Team ID>\n  prepare <id> --profile <商店资料.json>\n  upload <id> --approve <发布摘要> | submit <id> --approve <发布摘要> | sync <id>';
 function status(s) {
   console.log(
     [s.id, s.phase, "v" + s.attempt, s.driver, s.direction].join(" | "),
@@ -32,13 +44,39 @@ async function main() {
   } = parseArgs({
     allowPositionals: true,
     options: Object.fromEntries(
-      ["bundle-id", "version", "build", "team", "profile", "approve"].map(
-        (k) => [k, { type: "string" }],
-      ),
+      [
+        "bundle-id",
+        "version",
+        "build",
+        "team",
+        "profile",
+        "approve",
+        "report",
+        "source",
+        "purpose",
+        "surface",
+        "market-evidence",
+        "evidence",
+      ].map((k) => [k, { type: "string" }]),
     ),
   });
   const id = args[0];
   switch (cmd) {
+    case "sync-library": {
+      const c = await syncLibrary();
+      await probeAll(c);
+      console.log(
+        c.skills.length + " 项技能；" + c.mcp.length + " 个 MCP 来源。",
+      );
+      return;
+    }
+    case "study": {
+      await loadSettings();
+      const r = id ? await train(id, args[1]) : await trainTeam();
+      console.log(JSON.stringify(r, null, 2));
+      if (Object.values(r).some((x) => x?.error)) process.exitCode = 2;
+      return;
+    }
     case undefined:
     case "help":
       return console.log(help);
@@ -53,7 +91,9 @@ async function main() {
       } catch (e) {
         if (e.code !== "ENOENT") throw e;
       }
-      for (const d of list.filter((x) => x.isDirectory()))
+      for (const d of list.filter(
+        (x) => x.isDirectory() && /^[a-z0-9][a-z0-9-]{0,80}$/.test(x.name),
+      ))
         status(await readRun(d.name));
       return;
     }
@@ -97,6 +137,7 @@ async function main() {
     }
     case "memo":
       return console.log(await memo(args.join(" ")));
+    case "goal":
     case "new": {
       const s = await create(
         args.join(" "),
@@ -108,9 +149,24 @@ async function main() {
             ["buildNumber", v.build],
           ].filter(([, x]) => x),
         ),
+        [],
+        "",
+        {
+          surface: v.surface || "new-ios",
+          purpose: v.purpose || "product",
+          evidence: v.evidence ? await readFile(v.evidence, "utf8") : "",
+          marketEvidence: v["market-evidence"]
+            ? await readFile(v["market-evidence"], "utf8")
+            : "",
+        },
       );
       status(s);
-      console.log("续跑：npm start -- run " + s.id);
+      if (cmd === "goal") {
+        const done = await run(s.id);
+        console.log(JSON.stringify(await outcome(done), null, 2));
+        if (["blocked", "product_hold"].includes(done.phase))
+          process.exitCode = 2;
+      } else console.log("续跑：npm start -- run " + s.id);
       return;
     }
     case "demo":
@@ -119,11 +175,29 @@ async function main() {
         cmd === "demo" ? (await create(direction, "demo")).id : id,
       );
       status(s);
-      if (s.phase === "blocked") process.exitCode = 2;
+      if (["blocked", "product_hold"].includes(s.phase)) process.exitCode = 2;
       return;
     }
+    case "outcome":
+      return console.log(
+        JSON.stringify(await outcome(await readRun(id)), null, 2),
+      );
     case "status":
       return status(await readRun(id));
+    case "learn": {
+      const report = await learn(id);
+      console.log(JSON.stringify(report, null, 2));
+      if (!report.complete) process.exitCode = 2;
+      return;
+    }
+    case "supplement":
+      if (!v.source || !v.report) throw Error("需要受测源码摘要和实测报告路径");
+      await requestEvidenceReview(
+        id,
+        v.source,
+        await readFile(v.report, "utf8"),
+      );
+      return status(await run(id));
     case "sign":
       return status(await archive(id, v.team));
     case "prepare":
